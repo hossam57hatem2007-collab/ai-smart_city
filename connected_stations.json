@@ -1,0 +1,162 @@
+{
+    "Misr": {
+        "node_id": 4323953091,
+        "latitude": 31.193363,
+        "longitude": 29.9067595,
+        "road_node_latitude": 31.1930201,
+        "road_node_longitude": 29.9073283,
+        "distance_to_road_m": 66.19
+    },
+    "Bab Sharq": {
+        "node_id": 1886316658,
+        "latitude": 31.200119,
+        "longitude": 29.916204,
+        "road_node_latitude": 31.2008604,
+        "road_node_longitude": 29.9163886,
+        "distance_to_road_m": 84.29
+    },
+    "Sporting": {
+        "node_id": 5810223614,
+        "latitude": 31.1774835,
+        "longitude": 29.9053609,
+        "road_node_latitude": 31.1778253,
+        "road_node_longitude": 29.9054274,
+        "distance_to_road_m": 38.53
+    },
+    "Sidi Gaber": {
+        "node_id": 5439510412,
+        "latitude": 31.2189912,
+        "longitude": 29.942465,
+        "road_node_latitude": 31.2197687,
+        "road_node_longitude": 29.9422558,
+        "distance_to_road_m": 88.71
+    },
+    "Kafr Abdo": {
+        "node_id": 527816077,
+        "latitude": 31.2252991,
+        "longitude": 29.9541965,
+        "road_node_latitude": 31.2255091,
+        "road_node_longitude": 29.9537992,
+        "distance_to_road_m": 44.41
+    },
+    "El Souq": {
+        "node_id": 6820743456,
+        "latitude": 31.2064528,
+        "longitude": 29.8825148,
+        "road_node_latitude": 31.2064862,
+        "road_node_longitude": 29.8826831,
+        "distance_to_road_m": 16.43
+    },
+    "Mohamed Naguib": {
+        "node_id": 5503067124,
+        "latitude": 31.2583514,
+        "longitude": 29.981055,
+        "road_node_latitude": 31.258433,
+        "road_node_longitude": 29.9813081,
+        "distance_to_road_m": 25.71
+    },
+    "Sidi Bishr": {
+        "node_id": 339081311,
+        "latitude": 31.2525588,
+        "longitude": 29.9766823,
+        "road_node_latitude": 31.2526414,
+        "road_node_longitude": 29.9764329,
+        "distance_to_road_m": 25.42
+    },
+    "Miami": {
+        "node_id": 6491139783,
+        "latitude": 31.2658282,
+        "longitude": 29.9943018,
+        "road_node_latitude": 31.265737,
+        "road_node_longitude": 29.9940924,
+        "distance_to_road_m": 22.34
+    },
+    "El Mandara": {
+        "node_id": 6950922291,
+        "latitude": 31.2793108,
+        "longitude": 30.0123216,
+        "road_node_latitude": 31.2793046,
+        "road_node_longitude": 30.0124028,
+        "distance_to_road_m": 7.75
+    },
+    "Montaza": {
+        "node_id": 3974311342,
+        "latitude": 31.28295,
+        "longitude": 30.02143,
+        "road_node_latitude": 31.2825119,
+        "road_node_longitude": 30.021142,
+        "distance_to_road_m": 55.88
+    },
+    "El Maamoura": {
+        "node_id": 6123022804,
+        "latitude": 31.2883211,
+        "longitude": 30.0309787,
+        "road_node_latitude": 31.2882701,
+        "road_node_longitude": 30.0311349,
+        "distance_to_road_m": 15.89
+    },
+    "Toson": {
+        "node_id": 1837559028,
+        "latitude": 31.3117613,
+        "longitude": 30.0621517,
+        "road_node_latitude": 31.3117652,
+        "road_node_longitude": 30.0622168,
+        "distance_to_road_m": 6.2
+    },
+    "Abu Qir": {
+        "node_id": 6950862053,
+        "latitude": 31.3203016,
+        "longitude": 30.0641979,
+        "road_node_latitude": 31.3204218,
+        "road_node_longitude": 30.0644423,
+        "distance_to_road_m": 26.79
+    },
+    "El Hadra": {
+        "node_id": 2431642613,
+        "latitude": 31.204076,
+        "longitude": 29.9299316,
+        "road_node_latitude": 31.203943,
+        "road_node_longitude": 29.9299714,
+        "distance_to_road_m": 15.27
+    },
+    "Victoria": {
+        "node_id": 4168310134,
+        "latitude": 31.2432637,
+        "longitude": 29.9841012,
+        "road_node_latitude": 31.2432542,
+        "road_node_longitude": 29.9840436,
+        "distance_to_road_m": 5.58
+    },
+    "El Asafra": {
+        "node_id": 4168314481,
+        "latitude": 31.2668676,
+        "longitude": 30.0126929,
+        "road_node_latitude": 31.2668829,
+        "road_node_longitude": 30.0126773,
+        "distance_to_road_m": 2.26
+    },
+    "El Islah": {
+        "node_id": 3451136235,
+        "latitude": 31.251814,
+        "longitude": 29.9754048,
+        "road_node_latitude": 31.2521211,
+        "road_node_longitude": 29.9751664,
+        "distance_to_road_m": 40.98
+    },
+    "El Zahiria": {
+        "node_id": 6985070131,
+        "latitude": 31.22891,
+        "longitude": 29.96555,
+        "road_node_latitude": 31.2289316,
+        "road_node_longitude": 29.9653109,
+        "distance_to_road_m": 22.86
+    },
+    "Ghebrial": {
+        "node_id": 4168310705,
+        "latitude": 31.23792,
+        "longitude": 29.97559,
+        "road_node_latitude": 31.238148,
+        "road_node_longitude": 29.9754541,
+        "distance_to_road_m": 28.46
+    }
+}

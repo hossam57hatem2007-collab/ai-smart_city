@@ -1,0 +1,206 @@
+{
+    "nodes": [
+        "Misr",
+        "Bab Sharq",
+        "Sporting",
+        "Sidi Gaber",
+        "Kafr Abdo",
+        "El Souq",
+        "Mohamed Naguib",
+        "Sidi Bishr",
+        "Miami",
+        "El Mandara",
+        "Montaza",
+        "El Maamoura",
+        "Toson",
+        "Abu Qir",
+        "El Hadra",
+        "Victoria",
+        "El Asafra",
+        "El Islah",
+        "El Zahiria",
+        "Ghebrial"
+    ],
+    "edges": [
+        {
+            "start": "Misr",
+            "end": "Bab Sharq",
+            "distance_km": 1.53
+        },
+        {
+            "start": "Misr",
+            "end": "Sporting",
+            "distance_km": 2.37
+        },
+        {
+            "start": "Misr",
+            "end": "El Hadra",
+            "distance_km": 2.971
+        },
+        {
+            "start": "Misr",
+            "end": "El Souq",
+            "distance_km": 3.798
+        },
+        {
+            "start": "Bab Sharq",
+            "end": "El Hadra",
+            "distance_km": 2.004
+        },
+        {
+            "start": "Bab Sharq",
+            "end": "Sidi Gaber",
+            "distance_km": 3.333
+        },
+        {
+            "start": "Bab Sharq",
+            "end": "Sporting",
+            "distance_km": 3.741
+        },
+        {
+            "start": "Bab Sharq",
+            "end": "El Souq",
+            "distance_km": 4.499
+        },
+        {
+            "start": "Sporting",
+            "end": "El Souq",
+            "distance_km": 4.962
+        },
+        {
+            "start": "Sidi Gaber",
+            "end": "Kafr Abdo",
+            "distance_km": 1.524
+        },
+        {
+            "start": "Sidi Gaber",
+            "end": "El Hadra",
+            "distance_km": 2.678
+        },
+        {
+            "start": "Sidi Gaber",
+            "end": "El Zahiria",
+            "distance_km": 2.903
+        },
+        {
+            "start": "Kafr Abdo",
+            "end": "El Zahiria",
+            "distance_km": 1.448
+        },
+        {
+            "start": "Kafr Abdo",
+            "end": "Ghebrial",
+            "distance_km": 2.94
+        },
+        {
+            "start": "Mohamed Naguib",
+            "end": "Sidi Bishr",
+            "distance_km": 1.697
+        },
+        {
+            "start": "Mohamed Naguib",
+            "end": "Miami",
+            "distance_km": 1.872
+        },
+        {
+            "start": "Mohamed Naguib",
+            "end": "El Islah",
+            "distance_km": 1.934
+        },
+        {
+            "start": "Mohamed Naguib",
+            "end": "Victoria",
+            "distance_km": 2.799
+        },
+        {
+            "start": "Sidi Bishr",
+            "end": "El Islah",
+            "distance_km": 0.237
+        },
+        {
+            "start": "Sidi Bishr",
+            "end": "Victoria",
+            "distance_km": 1.5
+        },
+        {
+            "start": "Sidi Bishr",
+            "end": "Miami",
+            "distance_km": 2.315
+        },
+        {
+            "start": "Miami",
+            "end": "El Asafra",
+            "distance_km": 2.352
+        },
+        {
+            "start": "El Mandara",
+            "end": "Montaza",
+            "distance_km": 1.179
+        },
+        {
+            "start": "El Mandara",
+            "end": "El Asafra",
+            "distance_km": 2.514
+        },
+        {
+            "start": "El Mandara",
+            "end": "El Maamoura",
+            "distance_km": 2.57
+        },
+        {
+            "start": "Montaza",
+            "end": "El Maamoura",
+            "distance_km": 1.391
+        },
+        {
+            "start": "Montaza",
+            "end": "El Asafra",
+            "distance_km": 2.542
+        },
+        {
+            "start": "Montaza",
+            "end": "Toson",
+            "distance_km": 5.852
+        },
+        {
+            "start": "Montaza",
+            "end": "Abu Qir",
+            "distance_km": 6.817
+        },
+        {
+            "start": "El Maamoura",
+            "end": "El Asafra",
+            "distance_km": 3.93
+        },
+        {
+            "start": "El Maamoura",
+            "end": "Toson",
+            "distance_km": 5.266
+        },
+        {
+            "start": "El Maamoura",
+            "end": "Abu Qir",
+            "distance_km": 6.231
+        },
+        {
+            "start": "Toson",
+            "end": "Abu Qir",
+            "distance_km": 1.343
+        },
+        {
+            "start": "Victoria",
+            "end": "Ghebrial",
+            "distance_km": 1.66
+        },
+        {
+            "start": "El Islah",
+            "end": "Ghebrial",
+            "distance_km": 2.02
+        },
+        {
+            "start": "El Zahiria",
+            "end": "Ghebrial",
+            "distance_km": 1.524
+        }
+    ]
+}

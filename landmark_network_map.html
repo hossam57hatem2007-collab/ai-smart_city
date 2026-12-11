@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_86ed12fc50d00090aabbd0eea4de86ce {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_86ed12fc50d00090aabbd0eea4de86ce" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_86ed12fc50d00090aabbd0eea4de86ce = L.map(
+                "map_86ed12fc50d00090aabbd0eea4de86ce",
+                {
+                    center: [31.2, 29.92],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f4a227d0dbaad35617640224d5d871e7 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri World Street Map",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f4a227d0dbaad35617640224d5d871e7.addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var poly_line_bbb11d86b32c658294ee83aba50fa046 = L.polyline(
+                [[31.1930201, 29.9073283], [31.1933843, 29.9081313], [31.1935053, 29.908404], [31.1936502, 29.9087165], [31.1938537, 29.9091678], [31.1945002, 29.9106029], [31.1946937, 29.9110579], [31.1948406, 29.911401], [31.1952395, 29.9122623], [31.1953537, 29.9125628], [31.1955682, 29.9132351], [31.1957633, 29.9147246], [31.1957946, 29.9149482], [31.1958952, 29.9161869], [31.1958365, 29.9161969], [31.1958021, 29.9163194], [31.1959483, 29.916327], [31.1959578, 29.9162652], [31.1966134, 29.9164581], [31.1969141, 29.9165754], [31.1976273, 29.9168376], [31.1977356, 29.9168777], [31.1980734, 29.9170198], [31.1981434, 29.9169816], [31.1983714, 29.9168801], [31.2008604, 29.9163886]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_bbb11d86b32c658294ee83aba50fa046.bindTooltip(
+                `<div>
+                     Misr - Bab Sharq: 1.53 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_28c69a3d1286822b0aa340ad4b2bfad1 = L.polyline(
+                [[31.1930201, 29.9073283], [31.1927754, 29.9073452], [31.1928671, 29.9076169], [31.1926399, 29.9075991], [31.1926189, 29.9078628], [31.1919957, 29.9078053], [31.1919727, 29.9080879], [31.1919499, 29.9083422], [31.191605, 29.9080135], [31.1913655, 29.9077604], [31.191082, 29.9074609], [31.1908295, 29.9072052], [31.1905825, 29.9069544], [31.1903886, 29.9067517], [31.1900415, 29.9064066], [31.1900119, 29.9063524], [31.1896534, 29.9056129], [31.1895463, 29.9053388], [31.1895063, 29.9052417], [31.1894119, 29.9050191], [31.1893032, 29.9047627], [31.1892887, 29.9047283], [31.1891636, 29.904433], [31.1891232, 29.9043377], [31.1891087, 29.9043037], [31.1889969, 29.90404], [31.1888829, 29.9037842], [31.1887706, 29.9035112], [31.1886988, 29.9033507], [31.1884176, 29.9033305], [31.1877141, 29.9032681], [31.1872314, 29.9032661], [31.1868944, 29.9032745], [31.1867214, 29.9032788], [31.1865056, 29.9032835], [31.1860244, 29.9032815], [31.1859792, 29.9032831], [31.1858288, 29.903284], [31.1854705, 29.9033], [31.1852612, 29.9032986], [31.1850991, 29.9032992], [31.1847168, 29.9033045], [31.1847089, 29.903288], [31.1846977, 29.9032963], [31.184375, 29.9035349], [31.1841725, 29.9036826], [31.1840097, 29.9038013], [31.1838386, 29.9039261], [31.1836645, 29.904053], [31.1834435, 29.904215], [31.1833231, 29.9043011], [31.1830741, 29.9044794], [31.1829051, 29.9046003], [31.1827233, 29.9047305], [31.1825805, 29.9048327], [31.1825623, 29.9048457], [31.1824172, 29.9049498], [31.1823663, 29.9049862], [31.1822567, 29.9050646], [31.1820932, 29.9051535], [31.1818359, 29.9053215], [31.1815587, 29.9050248], [31.1813364, 29.9046863], [31.1809273, 29.9039708], [31.1805778, 29.9043643], [31.1806335, 29.9044597], [31.1804095, 29.904614], [31.1803014, 29.9044031], [31.1802442, 29.9044397], [31.1797949, 29.903647], [31.1794911, 29.9037606], [31.1791326, 29.9039286], [31.1789404, 29.904026], [31.1787701, 29.9041167], [31.1785469, 29.904242], [31.1783037, 29.9043828], [31.1779353, 29.9045959], [31.1778253, 29.9054274]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_28c69a3d1286822b0aa340ad4b2bfad1.bindTooltip(
+                `<div>
+                     Misr - Sporting: 2.37 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_c6b7fb14edd0fc0db08cb2dc74e53bc0 = L.polyline(
+                [[31.1930201, 29.9073283], [31.1933843, 29.9081313], [31.1935053, 29.908404], [31.1936502, 29.9087165], [31.1938537, 29.9091678], [31.1945002, 29.9106029], [31.1946937, 29.9110579], [31.1948406, 29.911401], [31.1952395, 29.9122623], [31.1953537, 29.9125628], [31.1955682, 29.9132351], [31.1957633, 29.9147246], [31.1957946, 29.9149482], [31.1958952, 29.9161869], [31.1958365, 29.9161969], [31.1958021, 29.9163194], [31.1959483, 29.916327], [31.1959578, 29.9162652], [31.1966134, 29.9164581], [31.1969141, 29.9165754], [31.1976273, 29.9168376], [31.1977356, 29.9168777], [31.1980734, 29.9170198], [31.198166, 29.9170783], [31.1983867, 29.9172574], [31.1986277, 29.9174795], [31.1997385, 29.9185548], [31.199714, 29.9187964], [31.1998514, 29.9190834], [31.2001042, 29.919192], [31.2000187, 29.9210296], [31.1999904, 29.9216387], [31.1999828, 29.9219479], [31.1999777, 29.922158], [31.1999645, 29.9226601], [31.1999618, 29.9227614], [31.1999183, 29.9236754], [31.1999245, 29.9242357], [31.199889, 29.9256718], [31.1997049, 29.9263052], [31.1996998, 29.9264818], [31.1998725, 29.9276141], [31.1999864, 29.9278422], [31.2002357, 29.9286004], [31.2004135, 29.9291672], [31.2005847, 29.9296987], [31.2007348, 29.9301755], [31.201329, 29.9302529], [31.2015296, 29.9302785], [31.2018042, 29.9303134], [31.2020911, 29.93035], [31.2023266, 29.9303799], [31.2025483, 29.9303965], [31.2027575, 29.9303181], [31.2029709, 29.9302222], [31.2031898, 29.930124], [31.2033622, 29.9300465], [31.203544, 29.9299328], [31.2037439, 29.9298397], [31.203943, 29.9299714]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_c6b7fb14edd0fc0db08cb2dc74e53bc0.bindTooltip(
+                `<div>
+                     Misr - El Hadra: 2.971 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_db6d7586c97ccaeeace4852f776e4281 = L.polyline(
+                [[31.1930201, 29.9073283], [31.1927754, 29.9073452], [31.1928671, 29.9076169], [31.1926399, 29.9075991], [31.1926189, 29.9078628], [31.1919957, 29.9078053], [31.1919727, 29.9080879], [31.1919499, 29.9083422], [31.191605, 29.9080135], [31.1913655, 29.9077604], [31.191082, 29.9074609], [31.1908295, 29.9072052], [31.1905825, 29.9069544], [31.1903886, 29.9067517], [31.1904197, 29.9064608], [31.1904787, 29.9057312], [31.1904628, 29.9051269], [31.1905416, 29.9049513], [31.1906432, 29.9046963], [31.1907334, 29.9044699], [31.190946, 29.9040046], [31.1911204, 29.9036228], [31.1911498, 29.9035584], [31.1914621, 29.902324], [31.1911287, 29.9020868], [31.1915095, 29.901622], [31.1916528, 29.9015205], [31.1917709, 29.9014447], [31.1918966, 29.9013345], [31.1919021, 29.9013296], [31.1918279, 29.9011442], [31.1917399, 29.9009219], [31.1921487, 29.9007103], [31.1920915, 29.9005637], [31.1919756, 29.9002678], [31.1920158, 29.9002479], [31.1919391, 29.9000428], [31.1921955, 29.8999105], [31.1921182, 29.8997068], [31.192446, 29.8995335], [31.1925953, 29.8994532], [31.1927845, 29.8993518], [31.1929472, 29.8992639], [31.1930497, 29.8992083], [31.1931162, 29.8991694], [31.193294, 29.8990776], [31.19358, 29.898931], [31.1939225, 29.8987568], [31.1939385, 29.8987486], [31.1942555, 29.8985874], [31.1943007, 29.8985644], [31.1944461, 29.8984904], [31.1946519, 29.8983858], [31.1948777, 29.8982646], [31.1951433, 29.897539], [31.1956764, 29.8977537], [31.1961124, 29.8979293], [31.1961276, 29.8978745], [31.1962424, 29.897481], [31.1963565, 29.8970869], [31.1964517, 29.8967603], [31.1965214, 29.8965248], [31.1965435, 29.8964464], [31.196795, 29.8955906], [31.1968719, 29.8953285], [31.1969682, 29.8949919], [31.1969971, 29.894892], [31.1972172, 29.8941478], [31.1973198, 29.893776], [31.1975588, 29.8929695], [31.1976719, 29.8925845], [31.1979961, 29.8915022], [31.1981422, 29.890962], [31.1983426, 29.8905593], [31.1988478, 29.8898154], [31.1990143, 29.8895962], [31.1992868, 29.88924], [31.1994923, 29.8889678], [31.2000114, 29.8882433], [31.2001951, 29.8879393], [31.2006001, 29.8872508], [31.2007125, 29.8871231], [31.2008696, 29.8869561], [31.201032, 29.8868145], [31.2011263, 29.8867337], [31.2011782, 29.8866866], [31.2014801, 29.8863006], [31.2018438, 29.8856506], [31.2020292, 29.885378], [31.2020776, 29.8853237], [31.2026519, 29.8848113], [31.203105, 29.8843666], [31.2035114, 29.8840323], [31.2037911, 29.8839749], [31.2039705, 29.8839229], [31.204215, 29.8837684], [31.2044015, 29.8836593], [31.2044841, 29.8836059], [31.204765, 29.8834339], [31.2048949, 29.883362], [31.2050611, 29.8836631], [31.2053903, 29.8834313], [31.2055944, 29.8833071], [31.2060162, 29.8829947], [31.2060469, 29.882972], [31.2064862, 29.8826831]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_db6d7586c97ccaeeace4852f776e4281.bindTooltip(
+                `<div>
+                     Misr - El Souq: 3.798 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_acf369767143d595671008c4f7d4185c = L.polyline(
+                [[31.2008604, 29.9163886], [31.2013953, 29.9162795], [31.2018241, 29.9163247], [31.2019842, 29.9166713], [31.2017377, 29.9171852], [31.2015275, 29.9173749], [31.2002728, 29.918307], [31.1998873, 29.9183415], [31.1997385, 29.9185548], [31.199714, 29.9187964], [31.1998514, 29.9190834], [31.2001042, 29.919192], [31.2000187, 29.9210296], [31.1999904, 29.9216387], [31.1999828, 29.9219479], [31.1999777, 29.922158], [31.1999645, 29.9226601], [31.1999618, 29.9227614], [31.1999183, 29.9236754], [31.1999245, 29.9242357], [31.199889, 29.9256718], [31.1997049, 29.9263052], [31.1996998, 29.9264818], [31.1998725, 29.9276141], [31.1999864, 29.9278422], [31.2002357, 29.9286004], [31.2004135, 29.9291672], [31.2005847, 29.9296987], [31.2007348, 29.9301755], [31.201329, 29.9302529], [31.2015296, 29.9302785], [31.2018042, 29.9303134], [31.2020911, 29.93035], [31.2023266, 29.9303799], [31.2025483, 29.9303965], [31.2027575, 29.9303181], [31.2029709, 29.9302222], [31.2031898, 29.930124], [31.2033622, 29.9300465], [31.203544, 29.9299328], [31.2037439, 29.9298397], [31.203943, 29.9299714]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_acf369767143d595671008c4f7d4185c.bindTooltip(
+                `<div>
+                     Bab Sharq - El Hadra: 2.004 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_3b6a1d55180d108f6a1ace382a1bce7e = L.polyline(
+                [[31.2008604, 29.9163886], [31.2013953, 29.9162795], [31.2018241, 29.9163247], [31.2019842, 29.9166713], [31.2021592, 29.9171081], [31.2035011, 29.9205512], [31.2035563, 29.9206899], [31.2042912, 29.9225373], [31.2044309, 29.9228893], [31.2048989, 29.9240562], [31.2051101, 29.924566], [31.2054181, 29.9253161], [31.2056862, 29.9259571], [31.2057794, 29.9261556], [31.2061743, 29.926868], [31.2065739, 29.9275144], [31.2067189, 29.9277485], [31.2070009, 29.9282005], [31.2073128, 29.9287001], [31.2076144, 29.9291824], [31.2077388, 29.9294065], [31.2080343, 29.929721], [31.2082011, 29.9298701], [31.2085774, 29.930222], [31.2092902, 29.9309789], [31.2100008, 29.9317341], [31.2107088, 29.9324851], [31.2113955, 29.933212], [31.2118813, 29.9337264], [31.2121621, 29.9340236], [31.2122784, 29.9341442], [31.212458, 29.9343481], [31.2126954, 29.9345929], [31.2132048, 29.9351326], [31.2140102, 29.9359741], [31.2147447, 29.9367437], [31.2154616, 29.9374948], [31.2160856, 29.9381486], [31.2164752, 29.9385568], [31.2167392, 29.938845], [31.2168306, 29.9389496], [31.2187798, 29.9411807], [31.2197687, 29.9422558]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_3b6a1d55180d108f6a1ace382a1bce7e.bindTooltip(
+                `<div>
+                     Bab Sharq - Sidi Gaber: 3.333 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_82e456621c1774105e8cdb62ad41fd0a = L.polyline(
+                [[31.2008604, 29.9163886], [31.2013953, 29.9162795], [31.2012521, 29.9159872], [31.1987312, 29.9161391], [31.1984442, 29.9160037], [31.1970436, 29.9153134], [31.196281, 29.9129041], [31.1960164, 29.9128497], [31.1955682, 29.9132351], [31.1955068, 29.9133116], [31.1951169, 29.9128573], [31.1949357, 29.9126574], [31.194136, 29.9117934], [31.194044, 29.9116907], [31.1937665, 29.9114319], [31.1936723, 29.9113226], [31.1932089, 29.9108175], [31.192889, 29.9104471], [31.1926605, 29.9101916], [31.1925226, 29.91005], [31.192426, 29.9099436], [31.1919814, 29.909448], [31.1918723, 29.9092933], [31.191506, 29.9092335], [31.1912482, 29.9092151], [31.1909332, 29.9091927], [31.1907652, 29.9091925], [31.1903098, 29.9092007], [31.1900728, 29.9092571], [31.1899313, 29.9088881], [31.1898104, 29.9089051], [31.188923, 29.9090297], [31.1884233, 29.9091122], [31.1881332, 29.9092384], [31.1880804, 29.9092663], [31.187716, 29.908328], [31.1875009, 29.9075362], [31.1871749, 29.9070399], [31.1869272, 29.9071811], [31.1867781, 29.9069074], [31.18664, 29.9066537], [31.1865597, 29.9065977], [31.18626, 29.9067148], [31.1859941, 29.9068191], [31.1859355, 29.9068419], [31.1857365, 29.9069194], [31.1856186, 29.9069653], [31.18547, 29.9070232], [31.1852926, 29.9070925], [31.1852181, 29.9071216], [31.1849028, 29.9072447], [31.1846322, 29.9073504], [31.1845528, 29.9073814], [31.1843784, 29.9074495], [31.184194, 29.9075215], [31.1841191, 29.9075507], [31.1838561, 29.9076566], [31.1838238, 29.9076661], [31.183479, 29.9078007], [31.1832123, 29.9070577], [31.1830697, 29.9066605], [31.1824563, 29.906978], [31.1821762, 29.9059711], [31.1819581, 29.9055053], [31.1818359, 29.9053215], [31.1815587, 29.9050248], [31.1813364, 29.9046863], [31.1809273, 29.9039708], [31.1805778, 29.9043643], [31.1806335, 29.9044597], [31.1804095, 29.904614], [31.1803014, 29.9044031], [31.1802442, 29.9044397], [31.1797949, 29.903647], [31.1794911, 29.9037606], [31.1791326, 29.9039286], [31.1789404, 29.904026], [31.1787701, 29.9041167], [31.1785469, 29.904242], [31.1783037, 29.9043828], [31.1779353, 29.9045959], [31.1778253, 29.9054274]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_82e456621c1774105e8cdb62ad41fd0a.bindTooltip(
+                `<div>
+                     Bab Sharq - Sporting: 3.741 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7bc8940271336f0c03610f57a678129c = L.polyline(
+                [[31.2008604, 29.9163886], [31.2013953, 29.9162795], [31.2012521, 29.9159872], [31.1987312, 29.9161391], [31.1984442, 29.9160037], [31.1970436, 29.9153134], [31.196281, 29.9129041], [31.1961716, 29.9125492], [31.1961221, 29.9123953], [31.1959209, 29.9118058], [31.1951677, 29.9096544], [31.1947878, 29.908629], [31.1941331, 29.9068616], [31.194982, 29.9064531], [31.1953544, 29.9062237], [31.196017, 29.9053037], [31.1964248, 29.9048626], [31.196573, 29.9047243], [31.1965284, 29.9046384], [31.1967132, 29.9035804], [31.1968145, 29.9033755], [31.1966818, 29.9030252], [31.1965538, 29.9026874], [31.1962619, 29.9019169], [31.1961153, 29.9015299], [31.1958829, 29.9009089], [31.195783, 29.9006429], [31.1956812, 29.9003794], [31.1954996, 29.8999013], [31.1955228, 29.8998744], [31.1956669, 29.8994541], [31.1957315, 29.8992359], [31.1957878, 29.8990432], [31.195891, 29.8986893], [31.1959639, 29.8984398], [31.1959826, 29.8983755], [31.1960309, 29.8982238], [31.1961124, 29.8979293], [31.1961276, 29.8978745], [31.1962424, 29.897481], [31.1963565, 29.8970869], [31.1964517, 29.8967603], [31.1965214, 29.8965248], [31.1965435, 29.8964464], [31.196795, 29.8955906], [31.1968719, 29.8953285], [31.1969682, 29.8949919], [31.1969971, 29.894892], [31.1972172, 29.8941478], [31.1973198, 29.893776], [31.1975588, 29.8929695], [31.1976719, 29.8925845], [31.1979961, 29.8915022], [31.1981422, 29.890962], [31.1983426, 29.8905593], [31.1988478, 29.8898154], [31.1990143, 29.8895962], [31.1992868, 29.88924], [31.1994923, 29.8889678], [31.2000114, 29.8882433], [31.2001951, 29.8879393], [31.2006001, 29.8872508], [31.2007125, 29.8871231], [31.2008696, 29.8869561], [31.201032, 29.8868145], [31.2011263, 29.8867337], [31.2011782, 29.8866866], [31.2014801, 29.8863006], [31.2018438, 29.8856506], [31.2020292, 29.885378], [31.2020776, 29.8853237], [31.2026519, 29.8848113], [31.203105, 29.8843666], [31.2035114, 29.8840323], [31.2037911, 29.8839749], [31.2039705, 29.8839229], [31.204215, 29.8837684], [31.2044015, 29.8836593], [31.2044841, 29.8836059], [31.204765, 29.8834339], [31.2048949, 29.883362], [31.2050611, 29.8836631], [31.2053903, 29.8834313], [31.2055944, 29.8833071], [31.2060162, 29.8829947], [31.2060469, 29.882972], [31.2064862, 29.8826831]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_7bc8940271336f0c03610f57a678129c.bindTooltip(
+                `<div>
+                     Bab Sharq - El Souq: 4.499 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_2e584a94e75908c8954827ed432344c4 = L.polyline(
+                [[31.1778253, 29.9054274], [31.1779353, 29.9045959], [31.1783037, 29.9043828], [31.1785469, 29.904242], [31.1787701, 29.9041167], [31.1789404, 29.904026], [31.1791326, 29.9039286], [31.1794911, 29.9037606], [31.1797949, 29.903647], [31.1801273, 29.9035119], [31.1802858, 29.9038021], [31.1807544, 29.9036518], [31.1795982, 29.9018724], [31.1794499, 29.9016643], [31.1791849, 29.9012993], [31.178969, 29.900912], [31.1811953, 29.8996144], [31.1814941, 29.8995445], [31.1815163, 29.8995413], [31.181696, 29.8994989], [31.1818506, 29.899464], [31.1820497, 29.8994189], [31.1821163, 29.8994039], [31.1822545, 29.8993727], [31.1824556, 29.8993272], [31.1824766, 29.899324], [31.1826396, 29.8992856], [31.1828376, 29.8992409], [31.1830289, 29.8991975], [31.183231, 29.8991516], [31.1834214, 29.8991164], [31.1835392, 29.8990919], [31.183646, 29.8990724], [31.1838072, 29.8990359], [31.1839838, 29.8989991], [31.1840058, 29.8989945], [31.1842197, 29.8989496], [31.1844151, 29.8989091], [31.1845677, 29.8988785], [31.184684, 29.8988552], [31.1847172, 29.8988485], [31.1848946, 29.898813], [31.1850522, 29.8987814], [31.1851013, 29.8987721], [31.1852862, 29.8987369], [31.1853715, 29.8987207], [31.1855613, 29.8986796], [31.1860873, 29.8985655], [31.1862396, 29.8985326], [31.1863322, 29.8985872], [31.1865084, 29.8986891], [31.1866223, 29.898757], [31.1867258, 29.8988202], [31.1871154, 29.8990592], [31.1875844, 29.8993469], [31.1876328, 29.8993766], [31.1880178, 29.8996129], [31.1880457, 29.89963], [31.1883702, 29.8998291], [31.1886577, 29.9000054], [31.1888089, 29.9000987], [31.1888692, 29.9002092], [31.1890353, 29.9000855], [31.1894824, 29.8998746], [31.1893909, 29.899624], [31.1896036, 29.8995017], [31.1898626, 29.8993626], [31.1899823, 29.8996877], [31.1900856, 29.8999681], [31.1903562, 29.8998227], [31.1906609, 29.8996595], [31.1910542, 29.8994486], [31.1910748, 29.8995022], [31.191322, 29.8993711], [31.1915322, 29.8992567], [31.1917344, 29.8991523], [31.1919367, 29.8990449], [31.1921991, 29.8988959], [31.1925086, 29.8987248], [31.1927581, 29.8985761], [31.193038, 29.8984111], [31.1932882, 29.8982769], [31.1934802, 29.898174], [31.1936723, 29.8980814], [31.1940315, 29.8978804], [31.1941734, 29.897805], [31.1943819, 29.8976943], [31.1946144, 29.8975708], [31.1945083, 29.8972916], [31.1951433, 29.897539], [31.1956764, 29.8977537], [31.1961124, 29.8979293], [31.1961276, 29.8978745], [31.1962424, 29.897481], [31.1963565, 29.8970869], [31.1964517, 29.8967603], [31.1965214, 29.8965248], [31.1965435, 29.8964464], [31.196795, 29.8955906], [31.1968719, 29.8953285], [31.1969682, 29.8949919], [31.1969971, 29.894892], [31.1972172, 29.8941478], [31.1973198, 29.893776], [31.1975588, 29.8929695], [31.1976719, 29.8925845], [31.1979961, 29.8915022], [31.1981422, 29.890962], [31.1983426, 29.8905593], [31.1988478, 29.8898154], [31.1990143, 29.8895962], [31.1992868, 29.88924], [31.1994923, 29.8889678], [31.2000114, 29.8882433], [31.2001951, 29.8879393], [31.2006001, 29.8872508], [31.2007125, 29.8871231], [31.2008696, 29.8869561], [31.201032, 29.8868145], [31.2011263, 29.8867337], [31.2011782, 29.8866866], [31.2014801, 29.8863006], [31.2018438, 29.8856506], [31.2020292, 29.885378], [31.2020776, 29.8853237], [31.2026519, 29.8848113], [31.203105, 29.8843666], [31.2035114, 29.8840323], [31.2037911, 29.8839749], [31.2039705, 29.8839229], [31.204215, 29.8837684], [31.2044015, 29.8836593], [31.2044841, 29.8836059], [31.204765, 29.8834339], [31.2048949, 29.883362], [31.2050611, 29.8836631], [31.2053903, 29.8834313], [31.2055944, 29.8833071], [31.2060162, 29.8829947], [31.2060469, 29.882972], [31.2064862, 29.8826831]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_2e584a94e75908c8954827ed432344c4.bindTooltip(
+                `<div>
+                     Sporting - El Souq: 4.962 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_edc152635d07172e31b60b21d7b646b2 = L.polyline(
+                [[31.2197687, 29.9422558], [31.2198719, 29.9423629], [31.2203597, 29.9428909], [31.2203891, 29.9429235], [31.2207044, 29.9432742], [31.2216047, 29.9442365], [31.2222481, 29.9449479], [31.2227095, 29.9454359], [31.2227722, 29.9455016], [31.2232682, 29.9459704], [31.2239285, 29.946478], [31.2243653, 29.9468618], [31.2248374, 29.9472798], [31.2252076, 29.9477356], [31.2254122, 29.9480506], [31.2257283, 29.9485371], [31.2261874, 29.9492495], [31.2265351, 29.9497915], [31.2273268, 29.9510117], [31.2271313, 29.951315], [31.226863, 29.9517271], [31.2265043, 29.9523011], [31.2262086, 29.9527462], [31.2260519, 29.9529824], [31.2255091, 29.9537992]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_edc152635d07172e31b60b21d7b646b2.bindTooltip(
+                `<div>
+                     Sidi Gaber - Kafr Abdo: 1.524 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_b12712ba2d4d78fcca2075b5b7887ef1 = L.polyline(
+                [[31.2197687, 29.9422558], [31.2198719, 29.9423629], [31.2199431, 29.9423295], [31.2198592, 29.9422393], [31.2191287, 29.9414385], [31.2188511, 29.9411287], [31.2182675, 29.9404684], [31.2174236, 29.9395018], [31.2169338, 29.9389503], [31.2167921, 29.9387911], [31.2165367, 29.938504], [31.2164752, 29.9385568], [31.2156903, 29.9391563], [31.2152599, 29.9391371], [31.2139801, 29.9381804], [31.2131835, 29.9375753], [31.2109893, 29.9358857], [31.2107411, 29.9357], [31.209089, 29.9344697], [31.208736, 29.9339159], [31.2087267, 29.9338808], [31.2085679, 29.9337804], [31.2084903, 29.9338269], [31.2084494, 29.933981], [31.2077638, 29.9340354], [31.206343, 29.93407], [31.2063107, 29.9340711], [31.205863, 29.9340858], [31.2055259, 29.9340871], [31.205183, 29.9340885], [31.2050336, 29.9340891], [31.2049145, 29.9338865], [31.204751, 29.9336087], [31.2045789, 29.9333162], [31.2044827, 29.9331522], [31.2040719, 29.9325708], [31.2038837, 29.9327541], [31.2034009, 29.9321032], [31.2031769, 29.9317913], [31.2025483, 29.9303965], [31.2027575, 29.9303181], [31.2029709, 29.9302222], [31.2031898, 29.930124], [31.2033622, 29.9300465], [31.203544, 29.9299328], [31.2037439, 29.9298397], [31.203943, 29.9299714]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_b12712ba2d4d78fcca2075b5b7887ef1.bindTooltip(
+                `<div>
+                     Sidi Gaber - El Hadra: 2.678 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_7c456c4020ad4080a91a9251fee6046e = L.polyline(
+                [[31.2197687, 29.9422558], [31.2198719, 29.9423629], [31.2203597, 29.9428909], [31.2203891, 29.9429235], [31.2207044, 29.9432742], [31.2216047, 29.9442365], [31.2222481, 29.9449479], [31.2227095, 29.9454359], [31.2227722, 29.9455016], [31.2232682, 29.9459704], [31.2239285, 29.946478], [31.2243653, 29.9468618], [31.2248374, 29.9472798], [31.2252076, 29.9477356], [31.2254122, 29.9480506], [31.2257283, 29.9485371], [31.2261874, 29.9492495], [31.2265351, 29.9497915], [31.2273268, 29.9510117], [31.2279157, 29.951945], [31.2284312, 29.9527179], [31.2285819, 29.9529118], [31.2289594, 29.9537046], [31.2291638, 29.9541471], [31.2293808, 29.954617], [31.2296562, 29.9552131], [31.2297799, 29.955481], [31.2300125, 29.9559622], [31.230505, 29.956639], [31.2307877, 29.9570646], [31.2308776, 29.9571999], [31.2311939, 29.957669], [31.2299827, 29.9590424], [31.2299034, 29.9591307], [31.2292339, 29.9598889], [31.229396, 29.9600852], [31.2290808, 29.9606821], [31.2289931, 29.9608537], [31.2289254, 29.9609747], [31.2288313, 29.9611549], [31.2287699, 29.9612748], [31.2287514, 29.9613113], [31.2286827, 29.9614486], [31.228625, 29.961567], [31.2285496, 29.9617217], [31.228485, 29.9618533], [31.2283465, 29.9621383], [31.2283165, 29.9622038], [31.2281655, 29.962512], [31.2281581, 29.9625245], [31.2280062, 29.9627996], [31.2279224, 29.9629403], [31.2278239, 29.9630975], [31.2277827, 29.963161], [31.2281909, 29.963767], [31.2283265, 29.9639619], [31.2284914, 29.9641911], [31.2286324, 29.9643909], [31.2286914, 29.9644745], [31.2287849, 29.964607], [31.2289438, 29.9648322], [31.2291511, 29.9651521], [31.2289316, 29.9653109]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_7c456c4020ad4080a91a9251fee6046e.bindTooltip(
+                `<div>
+                     Sidi Gaber - El Zahiria: 2.903 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_86311709902518ddab3ab14d4a5b4c69 = L.polyline(
+                [[31.2255091, 29.9537992], [31.2249306, 29.9545943], [31.2252413, 29.9550247], [31.2258666, 29.9559303], [31.2265109, 29.9568636], [31.2264144, 29.9571328], [31.2261907, 29.9573638], [31.2259711, 29.9575745], [31.226302, 29.9579575], [31.2265697, 29.9582672], [31.2266678, 29.9583806], [31.226934, 29.9586885], [31.2273165, 29.9591309], [31.227611, 29.9594868], [31.2279019, 29.9598382], [31.2277579, 29.9600155], [31.2276651, 29.9601322], [31.2276374, 29.960167], [31.2278013, 29.9603679], [31.2279029, 29.9604925], [31.2279843, 29.9605922], [31.2280205, 29.9606366], [31.2281297, 29.9607705], [31.2281436, 29.9607876], [31.2282757, 29.9609495], [31.2286827, 29.9614486], [31.228625, 29.961567], [31.2285496, 29.9617217], [31.228485, 29.9618533], [31.2283465, 29.9621383], [31.2283165, 29.9622038], [31.2281655, 29.962512], [31.2281581, 29.9625245], [31.2280062, 29.9627996], [31.2279224, 29.9629403], [31.2278239, 29.9630975], [31.2277827, 29.963161], [31.2281909, 29.963767], [31.2283265, 29.9639619], [31.2284914, 29.9641911], [31.2286324, 29.9643909], [31.2286914, 29.9644745], [31.2287849, 29.964607], [31.2289438, 29.9648322], [31.2291511, 29.9651521], [31.2289316, 29.9653109]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_86311709902518ddab3ab14d4a5b4c69.bindTooltip(
+                `<div>
+                     Kafr Abdo - El Zahiria: 1.448 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_9ba1c70bec61dccb53f5ca6d7d03240b = L.polyline(
+                [[31.2255091, 29.9537992], [31.2249306, 29.9545943], [31.2252413, 29.9550247], [31.2258666, 29.9559303], [31.2265109, 29.9568636], [31.2264144, 29.9571328], [31.2261907, 29.9573638], [31.2259711, 29.9575745], [31.226302, 29.9579575], [31.2265697, 29.9582672], [31.2266678, 29.9583806], [31.226934, 29.9586885], [31.2273165, 29.9591309], [31.227611, 29.9594868], [31.2279019, 29.9598382], [31.2277579, 29.9600155], [31.2276651, 29.9601322], [31.2276374, 29.960167], [31.2278013, 29.9603679], [31.2279029, 29.9604925], [31.2279843, 29.9605922], [31.2280205, 29.9606366], [31.2281297, 29.9607705], [31.2281436, 29.9607876], [31.2282757, 29.9609495], [31.2286827, 29.9614486], [31.228625, 29.961567], [31.2285496, 29.9617217], [31.228485, 29.9618533], [31.2283465, 29.9621383], [31.2283165, 29.9622038], [31.2286322, 29.962667], [31.2286734, 29.9627355], [31.2287853, 29.9629195], [31.2288988, 29.9631098], [31.2288393, 29.963163], [31.2289881, 29.963379], [31.2291553, 29.9636194], [31.229364, 29.9639195], [31.2296455, 29.9644736], [31.2297813, 29.964722], [31.2298975, 29.964927], [31.2300117, 29.9651076], [31.2303206, 29.965079], [31.2305553, 29.9650659], [31.2306958, 29.9654018], [31.2306828, 29.9654089], [31.2306842, 29.9655275], [31.2311998, 29.9654786], [31.2313769, 29.9654803], [31.2317373, 29.9654693], [31.2319918, 29.9654665], [31.2321169, 29.9654652], [31.2321679, 29.9656659], [31.2322398, 29.9658416], [31.2324035, 29.9661206], [31.2325249, 29.9663161], [31.2327105, 29.9666223], [31.2327185, 29.9666353], [31.2329332, 29.9669839], [31.2330327, 29.9674214], [31.2333966, 29.9679304], [31.2336884, 29.9683254], [31.2339884, 29.968839], [31.2344027, 29.9697764], [31.2345882, 29.9701863], [31.2347888, 29.9706102], [31.2349728, 29.9710268], [31.235155, 29.9714392], [31.2355771, 29.9723762], [31.2358678, 29.9721944], [31.2360721, 29.9721538], [31.2362009, 29.9721551], [31.2366102, 29.9721207], [31.2366722, 29.972255], [31.2367555, 29.9724355], [31.2368254, 29.972587], [31.2368294, 29.9725958], [31.2369031, 29.9727554], [31.2370088, 29.9729846], [31.2374151, 29.9738653], [31.2374947, 29.974038], [31.2375027, 29.9740554], [31.2378226, 29.9747488], [31.238148, 29.9754541]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_9ba1c70bec61dccb53f5ca6d7d03240b.bindTooltip(
+                `<div>
+                     Kafr Abdo - Ghebrial: 2.94 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_606a024bc2f4814d6744d5201a479a4b = L.polyline(
+                [[31.258433, 29.9813081], [31.2586422, 29.9810358], [31.2585863, 29.9800494], [31.2552796, 29.9764357], [31.2550424, 29.9766498], [31.2551673, 29.9768018], [31.2555107, 29.9772198], [31.2558866, 29.9776509], [31.2548808, 29.9788105], [31.2549895, 29.97891], [31.2552492, 29.9791477], [31.2553198, 29.9792122], [31.2549884, 29.9796577], [31.2546218, 29.9801505], [31.2543852, 29.9798521], [31.2543315, 29.9797917], [31.254169, 29.979616], [31.2537675, 29.9799861], [31.2535862, 29.9797156], [31.2535395, 29.979646], [31.253285, 29.9792663], [31.2530065, 29.9788509], [31.2527243, 29.9784301], [31.2523901, 29.9779315], [31.2525246, 29.9774499], [31.2525857, 29.9771345], [31.2526414, 29.9764329]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_606a024bc2f4814d6744d5201a479a4b.bindTooltip(
+                `<div>
+                     Mohamed Naguib - Sidi Bishr: 1.697 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_4ac3dd47dca7128b2a19c84c22b7b3ea = L.polyline(
+                [[31.258433, 29.9813081], [31.2586422, 29.9810358], [31.2591601, 29.9809907], [31.2606021, 29.9818043], [31.2600101, 29.9826498], [31.2595251, 29.983111], [31.259315, 29.9833319], [31.2587989, 29.9839331], [31.2590529, 29.984464], [31.2593111, 29.9850216], [31.2597383, 29.9858615], [31.2601343, 29.9864586], [31.2605098, 29.9869627], [31.260567, 29.9870402], [31.2608191, 29.9873652], [31.2612009, 29.9878121], [31.26154, 29.9882099], [31.26196, 29.9886738], [31.2623429, 29.9890946], [31.2627965, 29.9896087], [31.2631668, 29.9900472], [31.2637771, 29.9907662], [31.2642479, 29.9912701], [31.26493, 29.9919836], [31.2653006, 29.9924274], [31.2648519, 29.9931733], [31.2651419, 29.993461], [31.2655117, 29.9938626], [31.265737, 29.9940924]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_4ac3dd47dca7128b2a19c84c22b7b3ea.bindTooltip(
+                `<div>
+                     Mohamed Naguib - Miami: 1.872 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_5c19e82459a9dfb8f0f7c3e216e904d6 = L.polyline(
+                [[31.258433, 29.9813081], [31.2586422, 29.9810358], [31.2585863, 29.9800494], [31.2552796, 29.9764357], [31.2550424, 29.9766498], [31.2551673, 29.9768018], [31.2555107, 29.9772198], [31.2558866, 29.9776509], [31.2548808, 29.9788105], [31.2549895, 29.97891], [31.2552492, 29.9791477], [31.2553198, 29.9792122], [31.2549884, 29.9796577], [31.2546218, 29.9801505], [31.2543852, 29.9798521], [31.2543315, 29.9797917], [31.254169, 29.979616], [31.2537675, 29.9799861], [31.2535862, 29.9797156], [31.2535395, 29.979646], [31.253285, 29.9792663], [31.2530065, 29.9788509], [31.2527243, 29.9784301], [31.2523901, 29.9779315], [31.2525246, 29.9774499], [31.2525857, 29.9771345], [31.2526414, 29.9764329], [31.252454, 29.9763764], [31.2522328, 29.9763103], [31.2519652, 29.9762217], [31.2518265, 29.9761567], [31.2517437, 29.976069], [31.2516639, 29.9759316], [31.2515069, 29.9756432], [31.2521211, 29.9751664]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_5c19e82459a9dfb8f0f7c3e216e904d6.bindTooltip(
+                `<div>
+                     Mohamed Naguib - El Islah: 1.934 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_478b970e78e8ce3e796dcacf69a4a5ad = L.polyline(
+                [[31.258433, 29.9813081], [31.2586422, 29.9810358], [31.2591601, 29.9809907], [31.2606021, 29.9818043], [31.2600101, 29.9826498], [31.2595251, 29.983111], [31.259315, 29.9833319], [31.2587989, 29.9839331], [31.2584726, 29.9843502], [31.2581295, 29.9847052], [31.2579666, 29.9848657], [31.2570866, 29.9857308], [31.2568109, 29.9860107], [31.2563357, 29.9853753], [31.2560764, 29.9850285], [31.2558414, 29.9847534], [31.2554808, 29.9845117], [31.255151, 29.9843674], [31.253993, 29.9839131], [31.253452, 29.9838633], [31.2527703, 29.9837877], [31.2525782, 29.9836619], [31.2523258, 29.9834498], [31.2519799, 29.9831014], [31.2514485, 29.9825473], [31.2513978, 29.9825954], [31.2510768, 29.9828994], [31.2507632, 29.9831973], [31.2505933, 29.9829109], [31.2504412, 29.9826547], [31.2503922, 29.9825712], [31.2501022, 29.9828162], [31.2494698, 29.9817387], [31.2490927, 29.9820419], [31.2489086, 29.9821916], [31.2482327, 29.9827335], [31.2480782, 29.9828577], [31.2479607, 29.9829521], [31.2477463, 29.9831246], [31.247408, 29.9826336], [31.2472776, 29.9827992], [31.2470019, 29.9825113], [31.2466606, 29.9829848], [31.2462662, 29.9826074], [31.2458443, 29.9829382], [31.2455203, 29.9832048], [31.2450185, 29.9836114], [31.2444983, 29.9840189], [31.2441158, 29.984432], [31.2438939, 29.9841894], [31.2436271, 29.9844468], [31.2432542, 29.9840436]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_478b970e78e8ce3e796dcacf69a4a5ad.bindTooltip(
+                `<div>
+                     Mohamed Naguib - Victoria: 2.799 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_bf89bffc8f1993b2f986155c550d42fa = L.polyline(
+                [[31.2526414, 29.9764329], [31.252454, 29.9763764], [31.2522328, 29.9763103], [31.2519652, 29.9762217], [31.2518265, 29.9761567], [31.2517437, 29.976069], [31.2516639, 29.9759316], [31.2515069, 29.9756432], [31.2521211, 29.9751664]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_bf89bffc8f1993b2f986155c550d42fa.bindTooltip(
+                `<div>
+                     Sidi Bishr - El Islah: 0.237 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_641fd6c2438a95beaaf993efd4552acd = L.polyline(
+                [[31.2526414, 29.9764329], [31.2525857, 29.9771345], [31.2525246, 29.9774499], [31.2523901, 29.9779315], [31.2521974, 29.9783891], [31.2519754, 29.9787836], [31.2515714, 29.9792466], [31.2513582, 29.9794159], [31.2510145, 29.979643], [31.2505962, 29.979853], [31.2496607, 29.9799312], [31.2486492, 29.9796215], [31.2479876, 29.9787387], [31.247856, 29.978714], [31.2476265, 29.9787925], [31.2470119, 29.9796175], [31.2464697, 29.980349], [31.2461271, 29.9808372], [31.2457944, 29.9812585], [31.2454125, 29.9817252], [31.2450996, 29.9820647], [31.2450812, 29.9820846], [31.244818, 29.982369], [31.2443428, 29.9828473], [31.2440783, 29.9831095], [31.2438784, 29.9833164], [31.2438427, 29.9833572], [31.2436562, 29.9835394], [31.243473, 29.9837139], [31.2432542, 29.9840436]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_641fd6c2438a95beaaf993efd4552acd.bindTooltip(
+                `<div>
+                     Sidi Bishr - Victoria: 1.5 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e8912406b38d94b5a0c3f053c5ec07c3 = L.polyline(
+                [[31.2526414, 29.9764329], [31.2530337, 29.9768962], [31.253397, 29.9773689], [31.2534285, 29.9774068], [31.2536376, 29.9776488], [31.2540699, 29.9780784], [31.2543627, 29.9783387], [31.2544552, 29.9784209], [31.2548808, 29.9788105], [31.2549895, 29.97891], [31.2552492, 29.9791477], [31.2553198, 29.9792122], [31.255749, 29.9796036], [31.256147, 29.9799724], [31.2564899, 29.9802798], [31.2565041, 29.9802925], [31.2568897, 29.9806378], [31.2570435, 29.980774], [31.2572022, 29.9809145], [31.2577039, 29.9814333], [31.257908, 29.9818789], [31.2580536, 29.9822221], [31.2583037, 29.9828461], [31.258533, 29.9833898], [31.2587989, 29.9839331], [31.2590529, 29.984464], [31.2593111, 29.9850216], [31.2597383, 29.9858615], [31.2601343, 29.9864586], [31.2605098, 29.9869627], [31.260567, 29.9870402], [31.2608191, 29.9873652], [31.2612009, 29.9878121], [31.26154, 29.9882099], [31.26196, 29.9886738], [31.2623429, 29.9890946], [31.2627965, 29.9896087], [31.2631668, 29.9900472], [31.2637771, 29.9907662], [31.2642479, 29.9912701], [31.26493, 29.9919836], [31.2653006, 29.9924274], [31.2648519, 29.9931733], [31.2651419, 29.993461], [31.2655117, 29.9938626], [31.265737, 29.9940924]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_e8912406b38d94b5a0c3f053c5ec07c3.bindTooltip(
+                `<div>
+                     Sidi Bishr - Miami: 2.315 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_0e364c6572050dedb9ef07b80e691e2e = L.polyline(
+                [[31.265737, 29.9940924], [31.2660924, 29.9944684], [31.2664393, 29.9948355], [31.2667119, 29.9951945], [31.2668787, 29.9954671], [31.2671553, 29.995946], [31.2670035, 29.9960701], [31.2670441, 29.9961335], [31.2674067, 29.9967267], [31.2670332, 29.9970721], [31.2674549, 29.9978319], [31.2678518, 29.9985488], [31.2683057, 29.9993741], [31.2679413, 29.999688], [31.2675699, 29.9999955], [31.267516, 30.0000483], [31.2674128, 30.00019], [31.2673796, 30.0002488], [31.2654595, 30.0032102], [31.2654407, 30.0032396], [31.265248, 30.0035785], [31.2650983, 30.0038711], [31.2649334, 30.0041644], [31.264747, 30.0044658], [31.2645505, 30.004755], [31.2643492, 30.0050461], [31.2644741, 30.0051631], [31.2645972, 30.0049724], [31.2649092, 30.0052871], [31.2644949, 30.0058668], [31.2646576, 30.0060834], [31.2650679, 30.0066358], [31.2654458, 30.0071445], [31.2652108, 30.0074417], [31.2655622, 30.0079083], [31.2653442, 30.008051], [31.2654803, 30.0088069], [31.2656484, 30.0093103], [31.2655517, 30.0093417], [31.2656507, 30.0098184], [31.2657247, 30.0101473], [31.2657792, 30.0103132], [31.2658625, 30.0105514], [31.2660026, 30.0109046], [31.2656417, 30.0111097], [31.2658287, 30.0113606], [31.2659769, 30.0115593], [31.2663226, 30.0120226], [31.2666318, 30.0123926], [31.2668829, 30.0126773]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_0e364c6572050dedb9ef07b80e691e2e.bindTooltip(
+                `<div>
+                     Miami - El Asafra: 2.352 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e01e8499814692abfc8747152a2cd1df = L.polyline(
+                [[31.2793046, 30.0124028], [31.2793765, 30.0125042], [31.2793797, 30.0126937], [31.2798159, 30.0125323], [31.2798974, 30.0123492], [31.2799673, 30.0122678], [31.2801496, 30.0123145], [31.2801842, 30.0123242], [31.2805767, 30.0124345], [31.2807544, 30.0124844], [31.2809568, 30.0125412], [31.2812865, 30.0128594], [31.2814273, 30.0131468], [31.2806453, 30.0151093], [31.2805141, 30.0153208], [31.2801531, 30.0157799], [31.2803307, 30.0162574], [31.2804119, 30.0163958], [31.2804703, 30.0164928], [31.2805977, 30.0167068], [31.2807952, 30.0170384], [31.2810737, 30.017495], [31.2813931, 30.0181187], [31.2814469, 30.0182343], [31.281507, 30.0183706], [31.2815587, 30.0185044], [31.2816767, 30.0188321], [31.2817471, 30.0190451], [31.2819511, 30.0196147], [31.2822883, 30.0205432], [31.2823233, 30.020639], [31.2824055, 30.0208542], [31.2825119, 30.021142]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_e01e8499814692abfc8747152a2cd1df.bindTooltip(
+                `<div>
+                     El Mandara - Montaza: 1.179 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_800aec24ebb0768e6de43899740975fa = L.polyline(
+                [[31.2793046, 30.0124028], [31.2793765, 30.0125042], [31.2793797, 30.0126937], [31.2798159, 30.0125323], [31.2798974, 30.0123492], [31.2799673, 30.0122678], [31.2801496, 30.0123145], [31.2801842, 30.0123242], [31.2805767, 30.0124345], [31.2807544, 30.0124844], [31.2809568, 30.0125412], [31.2812865, 30.0128594], [31.2814273, 30.0131468], [31.2806453, 30.0151093], [31.2805141, 30.0153208], [31.2801531, 30.0157799], [31.2799915, 30.0157821], [31.2797345, 30.0158825], [31.2795713, 30.0159698], [31.2794449, 30.0160318], [31.2793719, 30.0160586], [31.279169, 30.0161153], [31.2789018, 30.0162067], [31.2785814, 30.0163182], [31.2785392, 30.016332], [31.2784676, 30.0163554], [31.2783057, 30.0164084], [31.2780632, 30.0164877], [31.2774799, 30.0166785], [31.2764316, 30.0170702], [31.2759975, 30.0164073], [31.2759819, 30.0163835], [31.2755951, 30.0157816], [31.2754261, 30.0155186], [31.2752226, 30.0156232], [31.2751856, 30.0155054], [31.2747368, 30.0158653], [31.2745649, 30.0160069], [31.274552, 30.0160176], [31.2743964, 30.0161288], [31.2741488, 30.0157182], [31.2739474, 30.015884], [31.2735303, 30.0160967], [31.2734287, 30.0158737], [31.2730036, 30.0161446], [31.2728314, 30.016248], [31.2727536, 30.0162967], [31.2726472, 30.0163772], [31.2723319, 30.0160407], [31.2721756, 30.0161387], [31.2721246, 30.0160174], [31.2719634, 30.0161126], [31.2717631, 30.0162197], [31.271706, 30.0162462], [31.271601, 30.0162948], [31.2715132, 30.0163384], [31.2713055, 30.0164531], [31.2712747, 30.0164715], [31.2710628, 30.0165624], [31.270718, 30.0167013], [31.2706255, 30.0165815], [31.2704338, 30.0163532], [31.2702516, 30.0160891], [31.2700889, 30.0158711], [31.2698151, 30.0155008], [31.2697669, 30.0154373], [31.2696943, 30.0155066], [31.2693737, 30.0157855], [31.2690428, 30.0153363], [31.2684503, 30.0144834], [31.268372, 30.0143864], [31.2682766, 30.0145007], [31.2682627, 30.0144764], [31.2679266, 30.013934], [31.2678707, 30.0138541], [31.2677514, 30.013692], [31.2676784, 30.0136079], [31.2675489, 30.0134575], [31.2673802, 30.0132615], [31.2672792, 30.0131379], [31.2671216, 30.0129482], [31.2670815, 30.0129754], [31.2668829, 30.0126773]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_800aec24ebb0768e6de43899740975fa.bindTooltip(
+                `<div>
+                     El Mandara - El Asafra: 2.514 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_887224895cd88c168e1f344fa3cb0c67 = L.polyline(
+                [[31.2793046, 30.0124028], [31.2793765, 30.0125042], [31.2793797, 30.0126937], [31.2798159, 30.0125323], [31.2798974, 30.0123492], [31.2799673, 30.0122678], [31.2801496, 30.0123145], [31.2801842, 30.0123242], [31.2805767, 30.0124345], [31.2807544, 30.0124844], [31.2809568, 30.0125412], [31.2812865, 30.0128594], [31.2814273, 30.0131468], [31.2806453, 30.0151093], [31.2805141, 30.0153208], [31.2801531, 30.0157799], [31.2803307, 30.0162574], [31.2804119, 30.0163958], [31.2804703, 30.0164928], [31.2805977, 30.0167068], [31.2807952, 30.0170384], [31.2810737, 30.017495], [31.2813931, 30.0181187], [31.2814469, 30.0182343], [31.281507, 30.0183706], [31.2815587, 30.0185044], [31.2816767, 30.0188321], [31.2817471, 30.0190451], [31.2819511, 30.0196147], [31.2822883, 30.0205432], [31.2823233, 30.020639], [31.2824055, 30.0208542], [31.2825119, 30.021142], [31.2827397, 30.0220097], [31.2828044, 30.022278], [31.2830787, 30.0241382], [31.283115, 30.0247391], [31.283253, 30.0270107], [31.2833234, 30.0276752], [31.2833322, 30.0277535], [31.2834884, 30.0277327], [31.2837328, 30.0276919], [31.283813, 30.0276849], [31.2839683, 30.0276678], [31.2845877, 30.0282307], [31.2850279, 30.0286281], [31.2852063, 30.0287678], [31.2862735, 30.0293805], [31.2866861, 30.0292747], [31.2867332, 30.0292745], [31.2871249, 30.0304567], [31.2872901, 30.0309832], [31.287467, 30.0314806], [31.287527, 30.0314557], [31.2882701, 30.0311349]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_887224895cd88c168e1f344fa3cb0c67.bindTooltip(
+                `<div>
+                     El Mandara - El Maamoura: 2.57 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d7fd400a3880cdc8099b850720dce9f4 = L.polyline(
+                [[31.2825119, 30.021142], [31.2827397, 30.0220097], [31.2828044, 30.022278], [31.2830787, 30.0241382], [31.283115, 30.0247391], [31.283253, 30.0270107], [31.2833234, 30.0276752], [31.2833322, 30.0277535], [31.2834884, 30.0277327], [31.2837328, 30.0276919], [31.283813, 30.0276849], [31.2839683, 30.0276678], [31.2845877, 30.0282307], [31.2850279, 30.0286281], [31.2852063, 30.0287678], [31.2862735, 30.0293805], [31.2866861, 30.0292747], [31.2867332, 30.0292745], [31.2871249, 30.0304567], [31.2872901, 30.0309832], [31.287467, 30.0314806], [31.287527, 30.0314557], [31.2882701, 30.0311349]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_d7fd400a3880cdc8099b850720dce9f4.bindTooltip(
+                `<div>
+                     Montaza - El Maamoura: 1.391 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_e91eef017cbd6c3dccee77c0f5f02fe7 = L.polyline(
+                [[31.2825119, 30.021142], [31.2819333, 30.0213951], [31.2817646, 30.0214737], [31.2815502, 30.0208774], [31.2808195, 30.0206449], [31.2807452, 30.0207383], [31.2805986, 30.0205746], [31.2804992, 30.0206875], [31.2803942, 30.0205599], [31.280118, 30.0202184], [31.2800536, 30.0201473], [31.2799527, 30.0200361], [31.2798787, 30.0201315], [31.2797386, 30.0199702], [31.2796363, 30.0198525], [31.2794952, 30.0200022], [31.2793709, 30.0198715], [31.2789771, 30.0201408], [31.2783508, 30.0205186], [31.2783166, 30.0203879], [31.2782792, 30.0202448], [31.2782295, 30.0200544], [31.2782053, 30.0199618], [31.2779185, 30.0200633], [31.2775612, 30.0201922], [31.2774786, 30.0199197], [31.2772465, 30.0199992], [31.2771741, 30.0197248], [31.2771349, 30.0195763], [31.2770657, 30.019314], [31.2769886, 30.0190221], [31.2762458, 30.01929], [31.2762047, 30.0193026], [31.2757899, 30.0179174], [31.2757153, 30.0178258], [31.2753179, 30.0182553], [31.2751102, 30.0184975], [31.2746344, 30.0178906], [31.2744081, 30.0182772], [31.274369, 30.0182416], [31.2742227, 30.0181087], [31.2740988, 30.0179935], [31.2740793, 30.0180258], [31.273727, 30.0177073], [31.2736218, 30.0176034], [31.2735867, 30.0175546], [31.2731301, 30.0177714], [31.2725306, 30.0181013], [31.2722627, 30.0176232], [31.2721614, 30.0174279], [31.2720689, 30.0171635], [31.2719185, 30.0172203], [31.2717727, 30.0172643], [31.2715922, 30.0173213], [31.2712628, 30.0174117], [31.2711767, 30.0172961], [31.2708901, 30.0169227], [31.270718, 30.0167013], [31.2706255, 30.0165815], [31.2704338, 30.0163532], [31.2702516, 30.0160891], [31.2700889, 30.0158711], [31.2698151, 30.0155008], [31.2697669, 30.0154373], [31.2696943, 30.0155066], [31.2693737, 30.0157855], [31.2690428, 30.0153363], [31.2684503, 30.0144834], [31.268372, 30.0143864], [31.2682766, 30.0145007], [31.2682627, 30.0144764], [31.2679266, 30.013934], [31.2678707, 30.0138541], [31.2677514, 30.013692], [31.2676784, 30.0136079], [31.2675489, 30.0134575], [31.2673802, 30.0132615], [31.2672792, 30.0131379], [31.2671216, 30.0129482], [31.2670815, 30.0129754], [31.2668829, 30.0126773]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_e91eef017cbd6c3dccee77c0f5f02fe7.bindTooltip(
+                `<div>
+                     Montaza - El Asafra: 2.542 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_cb08a8497d558da2a4b4d24a3b0ca4f1 = L.polyline(
+                [[31.2825119, 30.021142], [31.2827397, 30.0220097], [31.2828044, 30.022278], [31.2830787, 30.0241382], [31.283115, 30.0247391], [31.283253, 30.0270107], [31.2833234, 30.0276752], [31.2833322, 30.0277535], [31.2837178, 30.0320555], [31.2837956, 30.0334534], [31.2845164, 30.0399735], [31.2845578, 30.0401097], [31.2849419, 30.0411795], [31.2850173, 30.0414009], [31.2882992, 30.047265], [31.2883943, 30.0474012], [31.2910906, 30.0511622], [31.2911614, 30.0512572], [31.2917356, 30.0514356], [31.291749, 30.0514127], [31.291819, 30.0515002], [31.2942302, 30.0535815], [31.2950711, 30.0543075], [31.2953507, 30.0545137], [31.2955737, 30.0546649], [31.2957577, 30.0547873], [31.2962786, 30.0551134], [31.2964589, 30.0552215], [31.296616, 30.0553094], [31.296761, 30.0553906], [31.297094, 30.0555619], [31.2972499, 30.0556377], [31.2974068, 30.0557139], [31.2978676, 30.0559139], [31.2980874, 30.0560014], [31.2982477, 30.0560605], [31.298445, 30.0561375], [31.2986088, 30.0561886], [31.2995762, 30.0564983], [31.2998788, 30.0565886], [31.3000872, 30.056649], [31.3002378, 30.0566908], [31.3003852, 30.0567288], [31.30055, 30.0567683], [31.3006748, 30.0567984], [31.3009425, 30.0568628], [31.3011254, 30.0568981], [31.3012579, 30.0569238], [31.3013837, 30.0569481], [31.3015212, 30.056977], [31.3016817, 30.0570107], [31.3018547, 30.057047], [31.3020885, 30.0570928], [31.3022435, 30.0571218], [31.3041989, 30.0576429], [31.3052118, 30.0583731], [31.305367, 30.0584053], [31.3086915, 30.0592905], [31.3087589, 30.059309], [31.3090672, 30.0593929], [31.3093562, 30.0594715], [31.3097225, 30.0595712], [31.3100128, 30.0596502], [31.3102082, 30.0597033], [31.3105328, 30.0597916], [31.3116092, 30.0600845], [31.311476, 30.0608456], [31.3113832, 30.0613421], [31.3119374, 30.0614996], [31.3119206, 30.0615634], [31.3117652, 30.0622168]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_cb08a8497d558da2a4b4d24a3b0ca4f1.bindTooltip(
+                `<div>
+                     Montaza - Toson: 5.852 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_463706db7a05c9c0e9317aa24378fc09 = L.polyline(
+                [[31.2825119, 30.021142], [31.2827397, 30.0220097], [31.2828044, 30.022278], [31.2830787, 30.0241382], [31.283115, 30.0247391], [31.283253, 30.0270107], [31.2833234, 30.0276752], [31.2833322, 30.0277535], [31.2837178, 30.0320555], [31.2837956, 30.0334534], [31.2845164, 30.0399735], [31.2845578, 30.0401097], [31.2849419, 30.0411795], [31.2850173, 30.0414009], [31.2882992, 30.047265], [31.2883943, 30.0474012], [31.2910906, 30.0511622], [31.2911614, 30.0512572], [31.2917356, 30.0514356], [31.291749, 30.0514127], [31.291819, 30.0515002], [31.2942302, 30.0535815], [31.2950711, 30.0543075], [31.2953507, 30.0545137], [31.2955737, 30.0546649], [31.2957577, 30.0547873], [31.2962786, 30.0551134], [31.2964589, 30.0552215], [31.296616, 30.0553094], [31.296761, 30.0553906], [31.297094, 30.0555619], [31.2972499, 30.0556377], [31.2974068, 30.0557139], [31.2978676, 30.0559139], [31.2980874, 30.0560014], [31.2982477, 30.0560605], [31.298445, 30.0561375], [31.2986088, 30.0561886], [31.2995762, 30.0564983], [31.2998788, 30.0565886], [31.3000872, 30.056649], [31.3002378, 30.0566908], [31.3003852, 30.0567288], [31.30055, 30.0567683], [31.3006748, 30.0567984], [31.3009425, 30.0568628], [31.3011254, 30.0568981], [31.3012579, 30.0569238], [31.3013837, 30.0569481], [31.3015212, 30.056977], [31.3016817, 30.0570107], [31.3018547, 30.057047], [31.3020885, 30.0570928], [31.3022435, 30.0571218], [31.3041989, 30.0576429], [31.3052118, 30.0583731], [31.305367, 30.0584053], [31.3086915, 30.0592905], [31.3087589, 30.059309], [31.3090672, 30.0593929], [31.3093562, 30.0594715], [31.3097225, 30.0595712], [31.3100128, 30.0596502], [31.3102082, 30.0597033], [31.3105328, 30.0597916], [31.3116092, 30.0600845], [31.3122602, 30.0602435], [31.3132444, 30.0605389], [31.3134558, 30.0606004], [31.3139056, 30.0607672], [31.3140671, 30.0607796], [31.3154233, 30.0607602], [31.3170256, 30.0614356], [31.3178172, 30.0617926], [31.3179598, 30.0618696], [31.3184149, 30.062146], [31.3190644, 30.0625176], [31.3189812, 30.0627624], [31.3193005, 30.0629349], [31.3196183, 30.063105], [31.3196566, 30.0631255], [31.3199063, 30.0633395], [31.3202568, 30.0637504], [31.3205653, 30.0641121], [31.3207716, 30.0643539], [31.3205833, 30.0645806], [31.3205569, 30.0646125], [31.3204582, 30.0644881], [31.3204218, 30.0644423]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_463706db7a05c9c0e9317aa24378fc09.bindTooltip(
+                `<div>
+                     Montaza - Abu Qir: 6.817 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_233c04d25f727773aed1fb567737f8a7 = L.polyline(
+                [[31.2882701, 30.0311349], [31.2879339, 30.0300932], [31.2877265, 30.029455], [31.2875076, 30.0287721], [31.2874846, 30.0287006], [31.2868504, 30.0290057], [31.2867037, 30.028905], [31.286597, 30.0289591], [31.2865523, 30.0291206], [31.2855925, 30.0289029], [31.2851159, 30.0284938], [31.284669, 30.0281159], [31.2840618, 30.027612], [31.2841019, 30.0274592], [31.2839324, 30.0273053], [31.2834879, 30.0276324], [31.2833272, 30.0247217], [31.2832783, 30.0241012], [31.2825353, 30.0208067], [31.2824109, 30.0204695], [31.2802602, 30.0158128], [31.2801531, 30.0157799], [31.2799915, 30.0157821], [31.2797345, 30.0158825], [31.2795713, 30.0159698], [31.2794449, 30.0160318], [31.2793719, 30.0160586], [31.279169, 30.0161153], [31.2789018, 30.0162067], [31.2785814, 30.0163182], [31.2785392, 30.016332], [31.2784676, 30.0163554], [31.2783057, 30.0164084], [31.2780632, 30.0164877], [31.2774799, 30.0166785], [31.2764316, 30.0170702], [31.2759975, 30.0164073], [31.2759819, 30.0163835], [31.2755951, 30.0157816], [31.2754261, 30.0155186], [31.2752226, 30.0156232], [31.2751856, 30.0155054], [31.2747368, 30.0158653], [31.2745649, 30.0160069], [31.274552, 30.0160176], [31.2743964, 30.0161288], [31.2741488, 30.0157182], [31.2739474, 30.015884], [31.2735303, 30.0160967], [31.2734287, 30.0158737], [31.2730036, 30.0161446], [31.2728314, 30.016248], [31.2727536, 30.0162967], [31.2726472, 30.0163772], [31.2723319, 30.0160407], [31.2721756, 30.0161387], [31.2721246, 30.0160174], [31.2719634, 30.0161126], [31.2717631, 30.0162197], [31.271706, 30.0162462], [31.271601, 30.0162948], [31.2715132, 30.0163384], [31.2713055, 30.0164531], [31.2712747, 30.0164715], [31.2710628, 30.0165624], [31.270718, 30.0167013], [31.2706255, 30.0165815], [31.2704338, 30.0163532], [31.2702516, 30.0160891], [31.2700889, 30.0158711], [31.2698151, 30.0155008], [31.2697669, 30.0154373], [31.2696943, 30.0155066], [31.2693737, 30.0157855], [31.2690428, 30.0153363], [31.2684503, 30.0144834], [31.268372, 30.0143864], [31.2682766, 30.0145007], [31.2682627, 30.0144764], [31.2679266, 30.013934], [31.2678707, 30.0138541], [31.2677514, 30.013692], [31.2676784, 30.0136079], [31.2675489, 30.0134575], [31.2673802, 30.0132615], [31.2672792, 30.0131379], [31.2671216, 30.0129482], [31.2670815, 30.0129754], [31.2668829, 30.0126773]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_233c04d25f727773aed1fb567737f8a7.bindTooltip(
+                `<div>
+                     El Maamoura - El Asafra: 3.93 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_d9e3b1de38fab7effaf3acd3ecfce0c2 = L.polyline(
+                [[31.2882701, 30.0311349], [31.2884696, 30.031803], [31.2886815, 30.0324751], [31.2887031, 30.0325436], [31.2889533, 30.0333393], [31.2891703, 30.0340204], [31.2893874, 30.0347031], [31.2896202, 30.0354532], [31.289904, 30.0363934], [31.2894692, 30.0366812], [31.2892667, 30.0368305], [31.2892149, 30.0368666], [31.2891416, 30.0369175], [31.288558, 30.0373295], [31.2873918, 30.0381142], [31.286958, 30.0383965], [31.2867511, 30.0385363], [31.2859159, 30.0391172], [31.2853566, 30.039507], [31.2848216, 30.0398557], [31.2845164, 30.0399735], [31.2845578, 30.0401097], [31.2849419, 30.0411795], [31.2850173, 30.0414009], [31.2882992, 30.047265], [31.2883943, 30.0474012], [31.2910906, 30.0511622], [31.2911614, 30.0512572], [31.2917356, 30.0514356], [31.291749, 30.0514127], [31.291819, 30.0515002], [31.2942302, 30.0535815], [31.2950711, 30.0543075], [31.2953507, 30.0545137], [31.2955737, 30.0546649], [31.2957577, 30.0547873], [31.2962786, 30.0551134], [31.2964589, 30.0552215], [31.296616, 30.0553094], [31.296761, 30.0553906], [31.297094, 30.0555619], [31.2972499, 30.0556377], [31.2974068, 30.0557139], [31.2978676, 30.0559139], [31.2980874, 30.0560014], [31.2982477, 30.0560605], [31.298445, 30.0561375], [31.2986088, 30.0561886], [31.2995762, 30.0564983], [31.2998788, 30.0565886], [31.3000872, 30.056649], [31.3002378, 30.0566908], [31.3003852, 30.0567288], [31.30055, 30.0567683], [31.3006748, 30.0567984], [31.3009425, 30.0568628], [31.3011254, 30.0568981], [31.3012579, 30.0569238], [31.3013837, 30.0569481], [31.3015212, 30.056977], [31.3016817, 30.0570107], [31.3018547, 30.057047], [31.3020885, 30.0570928], [31.3022435, 30.0571218], [31.3041989, 30.0576429], [31.3052118, 30.0583731], [31.305367, 30.0584053], [31.3086915, 30.0592905], [31.3087589, 30.059309], [31.3090672, 30.0593929], [31.3093562, 30.0594715], [31.3097225, 30.0595712], [31.3100128, 30.0596502], [31.3102082, 30.0597033], [31.3105328, 30.0597916], [31.3116092, 30.0600845], [31.311476, 30.0608456], [31.3113832, 30.0613421], [31.3119374, 30.0614996], [31.3119206, 30.0615634], [31.3117652, 30.0622168]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_d9e3b1de38fab7effaf3acd3ecfce0c2.bindTooltip(
+                `<div>
+                     El Maamoura - Toson: 5.266 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_1e7482918b081749ead2b8e9ae55c54a = L.polyline(
+                [[31.2882701, 30.0311349], [31.2884696, 30.031803], [31.2886815, 30.0324751], [31.2887031, 30.0325436], [31.2889533, 30.0333393], [31.2891703, 30.0340204], [31.2893874, 30.0347031], [31.2896202, 30.0354532], [31.289904, 30.0363934], [31.2894692, 30.0366812], [31.2892667, 30.0368305], [31.2892149, 30.0368666], [31.2891416, 30.0369175], [31.288558, 30.0373295], [31.2873918, 30.0381142], [31.286958, 30.0383965], [31.2867511, 30.0385363], [31.2859159, 30.0391172], [31.2853566, 30.039507], [31.2848216, 30.0398557], [31.2845164, 30.0399735], [31.2845578, 30.0401097], [31.2849419, 30.0411795], [31.2850173, 30.0414009], [31.2882992, 30.047265], [31.2883943, 30.0474012], [31.2910906, 30.0511622], [31.2911614, 30.0512572], [31.2917356, 30.0514356], [31.291749, 30.0514127], [31.291819, 30.0515002], [31.2942302, 30.0535815], [31.2950711, 30.0543075], [31.2953507, 30.0545137], [31.2955737, 30.0546649], [31.2957577, 30.0547873], [31.2962786, 30.0551134], [31.2964589, 30.0552215], [31.296616, 30.0553094], [31.296761, 30.0553906], [31.297094, 30.0555619], [31.2972499, 30.0556377], [31.2974068, 30.0557139], [31.2978676, 30.0559139], [31.2980874, 30.0560014], [31.2982477, 30.0560605], [31.298445, 30.0561375], [31.2986088, 30.0561886], [31.2995762, 30.0564983], [31.2998788, 30.0565886], [31.3000872, 30.056649], [31.3002378, 30.0566908], [31.3003852, 30.0567288], [31.30055, 30.0567683], [31.3006748, 30.0567984], [31.3009425, 30.0568628], [31.3011254, 30.0568981], [31.3012579, 30.0569238], [31.3013837, 30.0569481], [31.3015212, 30.056977], [31.3016817, 30.0570107], [31.3018547, 30.057047], [31.3020885, 30.0570928], [31.3022435, 30.0571218], [31.3041989, 30.0576429], [31.3052118, 30.0583731], [31.305367, 30.0584053], [31.3086915, 30.0592905], [31.3087589, 30.059309], [31.3090672, 30.0593929], [31.3093562, 30.0594715], [31.3097225, 30.0595712], [31.3100128, 30.0596502], [31.3102082, 30.0597033], [31.3105328, 30.0597916], [31.3116092, 30.0600845], [31.3122602, 30.0602435], [31.3132444, 30.0605389], [31.3134558, 30.0606004], [31.3139056, 30.0607672], [31.3140671, 30.0607796], [31.3154233, 30.0607602], [31.3170256, 30.0614356], [31.3178172, 30.0617926], [31.3179598, 30.0618696], [31.3184149, 30.062146], [31.3190644, 30.0625176], [31.3189812, 30.0627624], [31.3193005, 30.0629349], [31.3196183, 30.063105], [31.3196566, 30.0631255], [31.3199063, 30.0633395], [31.3202568, 30.0637504], [31.3205653, 30.0641121], [31.3207716, 30.0643539], [31.3205833, 30.0645806], [31.3205569, 30.0646125], [31.3204582, 30.0644881], [31.3204218, 30.0644423]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_1e7482918b081749ead2b8e9ae55c54a.bindTooltip(
+                `<div>
+                     El Maamoura - Abu Qir: 6.231 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f4c8cc1f896c6a1b1685e0dcc9b74569 = L.polyline(
+                [[31.3117652, 30.0622168], [31.3119206, 30.0615634], [31.3119374, 30.0614996], [31.3120531, 30.0610604], [31.3121196, 30.0607977], [31.3121716, 30.0605924], [31.3122602, 30.0602435], [31.3132444, 30.0605389], [31.3134558, 30.0606004], [31.3139056, 30.0607672], [31.3140671, 30.0607796], [31.3154233, 30.0607602], [31.3170256, 30.0614356], [31.3178172, 30.0617926], [31.3179598, 30.0618696], [31.3184149, 30.062146], [31.3190644, 30.0625176], [31.3189812, 30.0627624], [31.3193005, 30.0629349], [31.3196183, 30.063105], [31.3196566, 30.0631255], [31.3199063, 30.0633395], [31.3202568, 30.0637504], [31.3205653, 30.0641121], [31.3207716, 30.0643539], [31.3205833, 30.0645806], [31.3205569, 30.0646125], [31.3204582, 30.0644881], [31.3204218, 30.0644423]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_f4c8cc1f896c6a1b1685e0dcc9b74569.bindTooltip(
+                `<div>
+                     Toson - Abu Qir: 1.343 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_23bde17e2b86fa802335ccdf58c2bf0e = L.polyline(
+                [[31.2432542, 29.9840436], [31.2431018, 29.984229], [31.2429756, 29.9843826], [31.2426967, 29.9846442], [31.2423929, 29.9849614], [31.242158, 29.9852023], [31.2418061, 29.9855662], [31.2417144, 29.9853093], [31.2415696, 29.9848913], [31.2414248, 29.9844737], [31.2411429, 29.9836602], [31.2409717, 29.9836749], [31.2407345, 29.9836907], [31.2404604, 29.9837089], [31.2404443, 29.9833739], [31.2402919, 29.9833847], [31.2401234, 29.9833968], [31.2400735, 29.982514], [31.2401332, 29.9823819], [31.2401491, 29.9822837], [31.2399501, 29.9823077], [31.2397691, 29.9820015], [31.238538, 29.9819421], [31.2384387, 29.981278], [31.238664, 29.9812015], [31.2383627, 29.9803097], [31.238428, 29.9802738], [31.2382708, 29.9798853], [31.2384491, 29.9797734], [31.238749, 29.9795851], [31.2388615, 29.9795144], [31.2386391, 29.9791349], [31.2385308, 29.9789779], [31.238123, 29.9784719], [31.2383074, 29.9781944], [31.238455, 29.9780164], [31.2385454, 29.9779145], [31.2385671, 29.9778901], [31.2386489, 29.977793], [31.2388026, 29.9776177], [31.239016, 29.9773899], [31.2388696, 29.9770618], [31.2385011, 29.9762362], [31.2383737, 29.9759459], [31.2382851, 29.9757516], [31.2382791, 29.9757384], [31.238148, 29.9754541]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_23bde17e2b86fa802335ccdf58c2bf0e.bindTooltip(
+                `<div>
+                     Victoria - Ghebrial: 1.66 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_746065283aad7e9d22562a834edf3517 = L.polyline(
+                [[31.2521211, 29.9751664], [31.2515069, 29.9756432], [31.2516639, 29.9759316], [31.2513862, 29.9761528], [31.2510231, 29.9764397], [31.2508113, 29.9766067], [31.2506727, 29.9763718], [31.2500455, 29.9753087], [31.2503057, 29.975103], [31.2500463, 29.9745727], [31.2493607, 29.9750978], [31.249039, 29.9746159], [31.2488504, 29.9743298], [31.2485145, 29.9738237], [31.2483637, 29.9739472], [31.2482159, 29.9740744], [31.247944, 29.9743027], [31.2478816, 29.9743545], [31.2475847, 29.9746043], [31.2472086, 29.9749201], [31.2467669, 29.9752909], [31.2463465, 29.9756715], [31.2463054, 29.9757087], [31.2458639, 29.9760688], [31.2457274, 29.9761801], [31.2456238, 29.9762667], [31.2450868, 29.9768816], [31.2438611, 29.9765852], [31.2432179, 29.9765764], [31.2424737, 29.9765772], [31.2423533, 29.9767314], [31.2419582, 29.9767513], [31.2415822, 29.9767741], [31.2413886, 29.976786], [31.2412083, 29.9767895], [31.2409173, 29.976784], [31.2404488, 29.9767488], [31.2399135, 29.9765889], [31.2395831, 29.9764901], [31.2394581, 29.9764508], [31.2390776, 29.9762759], [31.2385595, 29.9760377], [31.2383737, 29.9759459], [31.2382851, 29.9757516], [31.2382791, 29.9757384], [31.238148, 29.9754541]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_746065283aad7e9d22562a834edf3517.bindTooltip(
+                `<div>
+                     El Islah - Ghebrial: 2.02 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_fb3cea629226766100c4741c90a7f3bd = L.polyline(
+                [[31.2289316, 29.9653109], [31.2291355, 29.965546], [31.2293155, 29.9657535], [31.2292252, 29.9658122], [31.2296046, 29.9662598], [31.2299974, 29.9667265], [31.2303073, 29.9670888], [31.2308457, 29.967687], [31.2310456, 29.9679093], [31.231308, 29.9682034], [31.2316038, 29.9685326], [31.2318088, 29.9687606], [31.232216, 29.9692038], [31.2326261, 29.9696479], [31.2326946, 29.9695356], [31.2330063, 29.96989], [31.2330622, 29.9698292], [31.2333821, 29.9703717], [31.2335671, 29.9707774], [31.2338547, 29.9711433], [31.234151, 29.9714982], [31.2343666, 29.9717633], [31.2344483, 29.9718588], [31.2351252, 29.9726647], [31.2353064, 29.9725498], [31.2354894, 29.9727685], [31.2355034, 29.9727895], [31.2356011, 29.9729062], [31.2357706, 29.9731087], [31.2358426, 29.9731846], [31.2359337, 29.9732894], [31.2361118, 29.9734944], [31.2362747, 29.9736819], [31.2364274, 29.9738575], [31.2364377, 29.9738694], [31.2366059, 29.9740629], [31.2367857, 29.9742698], [31.2369034, 29.9744052], [31.237076, 29.9742959], [31.2374947, 29.974038], [31.2375027, 29.9740554], [31.2378226, 29.9747488], [31.238148, 29.9754541]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            poly_line_fb3cea629226766100c4741c90a7f3bd.bindTooltip(
+                `<div>
+                     El Zahiria - Ghebrial: 1.524 km
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9d503d2d5540d309d930201ff0caaba2 = L.marker(
+                [31.193363, 29.9067595],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_5307bc53b0d5f0696f206d878a45f057 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dd1e509a884f657e76864edeb5e07bb2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_83f6a2e76a1bf716c454aa6febdbf572 = $(`<div id="html_83f6a2e76a1bf716c454aa6febdbf572" style="width: 100.0%; height: 100.0%;"><b>Misr</b></div>`)[0];
+                popup_dd1e509a884f657e76864edeb5e07bb2.setContent(html_83f6a2e76a1bf716c454aa6febdbf572);
+            
+        
+
+        marker_9d503d2d5540d309d930201ff0caaba2.bindPopup(popup_dd1e509a884f657e76864edeb5e07bb2)
+        ;
+
+        
+    
+    
+            marker_9d503d2d5540d309d930201ff0caaba2.bindTooltip(
+                `<div>
+                     Misr
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9d503d2d5540d309d930201ff0caaba2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9d503d2d5540d309d930201ff0caaba2.setIcon(icon_5307bc53b0d5f0696f206d878a45f057);
+            
+    
+            var marker_12f15b046567c1d7d34449f91e928f7b = L.marker(
+                [31.200119, 29.916204],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_f1995f0520bf55fe3187d5f80b7217a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8b6abe28e27a3c65c07c43ead10cbc3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e99a8c9d16b143d864042bce7af24e43 = $(`<div id="html_e99a8c9d16b143d864042bce7af24e43" style="width: 100.0%; height: 100.0%;"><b>Bab Sharq</b></div>`)[0];
+                popup_f8b6abe28e27a3c65c07c43ead10cbc3.setContent(html_e99a8c9d16b143d864042bce7af24e43);
+            
+        
+
+        marker_12f15b046567c1d7d34449f91e928f7b.bindPopup(popup_f8b6abe28e27a3c65c07c43ead10cbc3)
+        ;
+
+        
+    
+    
+            marker_12f15b046567c1d7d34449f91e928f7b.bindTooltip(
+                `<div>
+                     Bab Sharq
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_12f15b046567c1d7d34449f91e928f7b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_12f15b046567c1d7d34449f91e928f7b.setIcon(icon_f1995f0520bf55fe3187d5f80b7217a0);
+            
+    
+            var marker_14ee61ee2c5eb16f4e4a3ae123b47a2d = L.marker(
+                [31.1774835, 29.9053609],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_8520c8e2f6f5cb2feccb26c10af31f6d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2faf83133fc8df419df783d45899c37 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_978af2f1611bdf0ead92352c5acd1958 = $(`<div id="html_978af2f1611bdf0ead92352c5acd1958" style="width: 100.0%; height: 100.0%;"><b>Sporting</b></div>`)[0];
+                popup_d2faf83133fc8df419df783d45899c37.setContent(html_978af2f1611bdf0ead92352c5acd1958);
+            
+        
+
+        marker_14ee61ee2c5eb16f4e4a3ae123b47a2d.bindPopup(popup_d2faf83133fc8df419df783d45899c37)
+        ;
+
+        
+    
+    
+            marker_14ee61ee2c5eb16f4e4a3ae123b47a2d.bindTooltip(
+                `<div>
+                     Sporting
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_14ee61ee2c5eb16f4e4a3ae123b47a2d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_14ee61ee2c5eb16f4e4a3ae123b47a2d.setIcon(icon_8520c8e2f6f5cb2feccb26c10af31f6d);
+            
+    
+            var marker_9bf49f94fd95a7eb4f38bf3ba54f2bda = L.marker(
+                [31.2189912, 29.942465],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_31ff5ac583de5ee54cf551f961f09aa8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f5e88ac8e32276c53f10b94817cf2a9b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27a706193c91554ef46edafbf01ac6de = $(`<div id="html_27a706193c91554ef46edafbf01ac6de" style="width: 100.0%; height: 100.0%;"><b>Sidi Gaber</b></div>`)[0];
+                popup_f5e88ac8e32276c53f10b94817cf2a9b.setContent(html_27a706193c91554ef46edafbf01ac6de);
+            
+        
+
+        marker_9bf49f94fd95a7eb4f38bf3ba54f2bda.bindPopup(popup_f5e88ac8e32276c53f10b94817cf2a9b)
+        ;
+
+        
+    
+    
+            marker_9bf49f94fd95a7eb4f38bf3ba54f2bda.bindTooltip(
+                `<div>
+                     Sidi Gaber
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9bf49f94fd95a7eb4f38bf3ba54f2bda.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9bf49f94fd95a7eb4f38bf3ba54f2bda.setIcon(icon_31ff5ac583de5ee54cf551f961f09aa8);
+            
+    
+            var marker_6e3f14ffff495aa534aa4b7ed6e3e2c1 = L.marker(
+                [31.2252991, 29.9541965],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_e245dcc466297a81752d9de1bf56c6e7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_60ca63d96635958c0dccc42a52c14915 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c9105dd1461d41896837adf8dc2f4f5 = $(`<div id="html_9c9105dd1461d41896837adf8dc2f4f5" style="width: 100.0%; height: 100.0%;"><b>Kafr Abdo</b></div>`)[0];
+                popup_60ca63d96635958c0dccc42a52c14915.setContent(html_9c9105dd1461d41896837adf8dc2f4f5);
+            
+        
+
+        marker_6e3f14ffff495aa534aa4b7ed6e3e2c1.bindPopup(popup_60ca63d96635958c0dccc42a52c14915)
+        ;
+
+        
+    
+    
+            marker_6e3f14ffff495aa534aa4b7ed6e3e2c1.bindTooltip(
+                `<div>
+                     Kafr Abdo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6e3f14ffff495aa534aa4b7ed6e3e2c1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6e3f14ffff495aa534aa4b7ed6e3e2c1.setIcon(icon_e245dcc466297a81752d9de1bf56c6e7);
+            
+    
+            var marker_85aa8d4bae596aa3249499742b68fbe9 = L.marker(
+                [31.2064528, 29.8825148],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_205f655aad7d3b3d592f1f5d8d9c60a0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4cb075f7107f95065bd51c72882396ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a902b973569f37c1f3ef8620df648c8b = $(`<div id="html_a902b973569f37c1f3ef8620df648c8b" style="width: 100.0%; height: 100.0%;"><b>El Souq</b></div>`)[0];
+                popup_4cb075f7107f95065bd51c72882396ed.setContent(html_a902b973569f37c1f3ef8620df648c8b);
+            
+        
+
+        marker_85aa8d4bae596aa3249499742b68fbe9.bindPopup(popup_4cb075f7107f95065bd51c72882396ed)
+        ;
+
+        
+    
+    
+            marker_85aa8d4bae596aa3249499742b68fbe9.bindTooltip(
+                `<div>
+                     El Souq
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_85aa8d4bae596aa3249499742b68fbe9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_85aa8d4bae596aa3249499742b68fbe9.setIcon(icon_205f655aad7d3b3d592f1f5d8d9c60a0);
+            
+    
+            var marker_6dd5d42c6103cd35e9d563f69d30050f = L.marker(
+                [31.2583514, 29.981055],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_165ca9ad3382fb5540caaa4e44f267c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3167db0a223f048c9826cc3379078f59 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50de99212574971de294de193eb5104c = $(`<div id="html_50de99212574971de294de193eb5104c" style="width: 100.0%; height: 100.0%;"><b>Mohamed Naguib</b></div>`)[0];
+                popup_3167db0a223f048c9826cc3379078f59.setContent(html_50de99212574971de294de193eb5104c);
+            
+        
+
+        marker_6dd5d42c6103cd35e9d563f69d30050f.bindPopup(popup_3167db0a223f048c9826cc3379078f59)
+        ;
+
+        
+    
+    
+            marker_6dd5d42c6103cd35e9d563f69d30050f.bindTooltip(
+                `<div>
+                     Mohamed Naguib
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6dd5d42c6103cd35e9d563f69d30050f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6dd5d42c6103cd35e9d563f69d30050f.setIcon(icon_165ca9ad3382fb5540caaa4e44f267c2);
+            
+    
+            var marker_28ab0477f1a5813c1857b4a14eb5817a = L.marker(
+                [31.2525588, 29.9766823],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_e947b3b3e824b615d37c0d7066142ef6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c1c65150af90dad348c936f41bad88c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_07545bfa29acbc2393e1851f6eea2e95 = $(`<div id="html_07545bfa29acbc2393e1851f6eea2e95" style="width: 100.0%; height: 100.0%;"><b>Sidi Bishr</b></div>`)[0];
+                popup_8c1c65150af90dad348c936f41bad88c.setContent(html_07545bfa29acbc2393e1851f6eea2e95);
+            
+        
+
+        marker_28ab0477f1a5813c1857b4a14eb5817a.bindPopup(popup_8c1c65150af90dad348c936f41bad88c)
+        ;
+
+        
+    
+    
+            marker_28ab0477f1a5813c1857b4a14eb5817a.bindTooltip(
+                `<div>
+                     Sidi Bishr
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_28ab0477f1a5813c1857b4a14eb5817a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_28ab0477f1a5813c1857b4a14eb5817a.setIcon(icon_e947b3b3e824b615d37c0d7066142ef6);
+            
+    
+            var marker_9e964f1eaff309729e6f26c91fec548d = L.marker(
+                [31.2658282, 29.9943018],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_81bb6c574bd3265ffc6ffbb5dc2c776e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5a914f33793ced6054cc692fcbe883ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c03e0031cdbc6ff0a0913ad4e4a3c84c = $(`<div id="html_c03e0031cdbc6ff0a0913ad4e4a3c84c" style="width: 100.0%; height: 100.0%;"><b>Miami</b></div>`)[0];
+                popup_5a914f33793ced6054cc692fcbe883ab.setContent(html_c03e0031cdbc6ff0a0913ad4e4a3c84c);
+            
+        
+
+        marker_9e964f1eaff309729e6f26c91fec548d.bindPopup(popup_5a914f33793ced6054cc692fcbe883ab)
+        ;
+
+        
+    
+    
+            marker_9e964f1eaff309729e6f26c91fec548d.bindTooltip(
+                `<div>
+                     Miami
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9e964f1eaff309729e6f26c91fec548d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9e964f1eaff309729e6f26c91fec548d.setIcon(icon_81bb6c574bd3265ffc6ffbb5dc2c776e);
+            
+    
+            var marker_5d5154b60754155225f5f9d3a9c5544e = L.marker(
+                [31.2793108, 30.0123216],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_1ba728e841786965227b4ac69f33eb54 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_924d7b6ca0d6c7bd1923f1993f7865c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_777eb4a9e65a44fd651466a2f2311738 = $(`<div id="html_777eb4a9e65a44fd651466a2f2311738" style="width: 100.0%; height: 100.0%;"><b>El Mandara</b></div>`)[0];
+                popup_924d7b6ca0d6c7bd1923f1993f7865c9.setContent(html_777eb4a9e65a44fd651466a2f2311738);
+            
+        
+
+        marker_5d5154b60754155225f5f9d3a9c5544e.bindPopup(popup_924d7b6ca0d6c7bd1923f1993f7865c9)
+        ;
+
+        
+    
+    
+            marker_5d5154b60754155225f5f9d3a9c5544e.bindTooltip(
+                `<div>
+                     El Mandara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5d5154b60754155225f5f9d3a9c5544e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5d5154b60754155225f5f9d3a9c5544e.setIcon(icon_1ba728e841786965227b4ac69f33eb54);
+            
+    
+            var marker_68c874e7501c8ec1c71c193e3a26f91f = L.marker(
+                [31.28295, 30.02143],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_26cad1db3e5295b93850b2ab15da8f92 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7fa1c565ce39a53a7292a75e44adac4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cde7920d6ab1607b2b9a53ea1a75181b = $(`<div id="html_cde7920d6ab1607b2b9a53ea1a75181b" style="width: 100.0%; height: 100.0%;"><b>Montaza</b></div>`)[0];
+                popup_b7fa1c565ce39a53a7292a75e44adac4.setContent(html_cde7920d6ab1607b2b9a53ea1a75181b);
+            
+        
+
+        marker_68c874e7501c8ec1c71c193e3a26f91f.bindPopup(popup_b7fa1c565ce39a53a7292a75e44adac4)
+        ;
+
+        
+    
+    
+            marker_68c874e7501c8ec1c71c193e3a26f91f.bindTooltip(
+                `<div>
+                     Montaza
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_68c874e7501c8ec1c71c193e3a26f91f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_68c874e7501c8ec1c71c193e3a26f91f.setIcon(icon_26cad1db3e5295b93850b2ab15da8f92);
+            
+    
+            var marker_d70af643a45ded81e0248d2a2b3c7a6a = L.marker(
+                [31.2883211, 30.0309787],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_9c53ebff6fa43199680d19ab41579aba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7157b1a6bef1545a59b15967953101ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c942ddbb479b808532070dcb3221398c = $(`<div id="html_c942ddbb479b808532070dcb3221398c" style="width: 100.0%; height: 100.0%;"><b>El Maamoura</b></div>`)[0];
+                popup_7157b1a6bef1545a59b15967953101ac.setContent(html_c942ddbb479b808532070dcb3221398c);
+            
+        
+
+        marker_d70af643a45ded81e0248d2a2b3c7a6a.bindPopup(popup_7157b1a6bef1545a59b15967953101ac)
+        ;
+
+        
+    
+    
+            marker_d70af643a45ded81e0248d2a2b3c7a6a.bindTooltip(
+                `<div>
+                     El Maamoura
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d70af643a45ded81e0248d2a2b3c7a6a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d70af643a45ded81e0248d2a2b3c7a6a.setIcon(icon_9c53ebff6fa43199680d19ab41579aba);
+            
+    
+            var marker_2c2d28bc5d70cbdd170322bd87a4b855 = L.marker(
+                [31.3117613, 30.0621517],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_63b34211c8f9d9a3ab30ae4ebc5f534c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b0be92e42bfcf0de016a736ca6c9fc9e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4482add9b28aa200cee772a7d71a612 = $(`<div id="html_e4482add9b28aa200cee772a7d71a612" style="width: 100.0%; height: 100.0%;"><b>Toson</b></div>`)[0];
+                popup_b0be92e42bfcf0de016a736ca6c9fc9e.setContent(html_e4482add9b28aa200cee772a7d71a612);
+            
+        
+
+        marker_2c2d28bc5d70cbdd170322bd87a4b855.bindPopup(popup_b0be92e42bfcf0de016a736ca6c9fc9e)
+        ;
+
+        
+    
+    
+            marker_2c2d28bc5d70cbdd170322bd87a4b855.bindTooltip(
+                `<div>
+                     Toson
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2c2d28bc5d70cbdd170322bd87a4b855.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2c2d28bc5d70cbdd170322bd87a4b855.setIcon(icon_63b34211c8f9d9a3ab30ae4ebc5f534c);
+            
+    
+            var marker_866a76a91dc8ccfef5ff23d80eceaaec = L.marker(
+                [31.3203016, 30.0641979],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_a25cc0bda1cb8cb4d09b55f62d6dc631 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e95ccd9c9c8257e230720569079e06b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c051acfd590d42b4e2b4b37b230deaf = $(`<div id="html_2c051acfd590d42b4e2b4b37b230deaf" style="width: 100.0%; height: 100.0%;"><b>Abu Qir</b></div>`)[0];
+                popup_e95ccd9c9c8257e230720569079e06b4.setContent(html_2c051acfd590d42b4e2b4b37b230deaf);
+            
+        
+
+        marker_866a76a91dc8ccfef5ff23d80eceaaec.bindPopup(popup_e95ccd9c9c8257e230720569079e06b4)
+        ;
+
+        
+    
+    
+            marker_866a76a91dc8ccfef5ff23d80eceaaec.bindTooltip(
+                `<div>
+                     Abu Qir
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_866a76a91dc8ccfef5ff23d80eceaaec.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_866a76a91dc8ccfef5ff23d80eceaaec.setIcon(icon_a25cc0bda1cb8cb4d09b55f62d6dc631);
+            
+    
+            var marker_621172b387030fb00c40994d4818c8dc = L.marker(
+                [31.204076, 29.9299316],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_b43f0e449ba512648a1596a7d435b7f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5171ea6ef0fc4e26d471673b8230c593 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5ed69820f1cceeb284d3264b687dfc92 = $(`<div id="html_5ed69820f1cceeb284d3264b687dfc92" style="width: 100.0%; height: 100.0%;"><b>El Hadra</b></div>`)[0];
+                popup_5171ea6ef0fc4e26d471673b8230c593.setContent(html_5ed69820f1cceeb284d3264b687dfc92);
+            
+        
+
+        marker_621172b387030fb00c40994d4818c8dc.bindPopup(popup_5171ea6ef0fc4e26d471673b8230c593)
+        ;
+
+        
+    
+    
+            marker_621172b387030fb00c40994d4818c8dc.bindTooltip(
+                `<div>
+                     El Hadra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_621172b387030fb00c40994d4818c8dc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_621172b387030fb00c40994d4818c8dc.setIcon(icon_b43f0e449ba512648a1596a7d435b7f5);
+            
+    
+            var marker_c7b19d8e308f00c91d9396728de006c5 = L.marker(
+                [31.2432637, 29.9841012],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_39a0836aac2268508acc69606eec36ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_85dd8e705549a4c2be5324c550060e4c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3966dfb6bbf2afe5bcc97ca9928bcadd = $(`<div id="html_3966dfb6bbf2afe5bcc97ca9928bcadd" style="width: 100.0%; height: 100.0%;"><b>Victoria</b></div>`)[0];
+                popup_85dd8e705549a4c2be5324c550060e4c.setContent(html_3966dfb6bbf2afe5bcc97ca9928bcadd);
+            
+        
+
+        marker_c7b19d8e308f00c91d9396728de006c5.bindPopup(popup_85dd8e705549a4c2be5324c550060e4c)
+        ;
+
+        
+    
+    
+            marker_c7b19d8e308f00c91d9396728de006c5.bindTooltip(
+                `<div>
+                     Victoria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c7b19d8e308f00c91d9396728de006c5.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c7b19d8e308f00c91d9396728de006c5.setIcon(icon_39a0836aac2268508acc69606eec36ae);
+            
+    
+            var marker_0a24578a61c2858909739226d181e807 = L.marker(
+                [31.2668676, 30.0126929],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_c37bdb49b7a0aba797e18bbe3c36e8d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_16b7628c4b45d36fce69482fa4aa631a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fb47445ac4ee87bf19297e9d241224dd = $(`<div id="html_fb47445ac4ee87bf19297e9d241224dd" style="width: 100.0%; height: 100.0%;"><b>El Asafra</b></div>`)[0];
+                popup_16b7628c4b45d36fce69482fa4aa631a.setContent(html_fb47445ac4ee87bf19297e9d241224dd);
+            
+        
+
+        marker_0a24578a61c2858909739226d181e807.bindPopup(popup_16b7628c4b45d36fce69482fa4aa631a)
+        ;
+
+        
+    
+    
+            marker_0a24578a61c2858909739226d181e807.bindTooltip(
+                `<div>
+                     El Asafra
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0a24578a61c2858909739226d181e807.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0a24578a61c2858909739226d181e807.setIcon(icon_c37bdb49b7a0aba797e18bbe3c36e8d3);
+            
+    
+            var marker_362498e7f8a6832682de5c830246482a = L.marker(
+                [31.251814, 29.9754048],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_6a2941985698faf97e67f3faa24671f3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4a375d2b0ae5fade73e05834bbffaf22 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0abd4544e86adc3fa4b6e670a68a983a = $(`<div id="html_0abd4544e86adc3fa4b6e670a68a983a" style="width: 100.0%; height: 100.0%;"><b>El Islah</b></div>`)[0];
+                popup_4a375d2b0ae5fade73e05834bbffaf22.setContent(html_0abd4544e86adc3fa4b6e670a68a983a);
+            
+        
+
+        marker_362498e7f8a6832682de5c830246482a.bindPopup(popup_4a375d2b0ae5fade73e05834bbffaf22)
+        ;
+
+        
+    
+    
+            marker_362498e7f8a6832682de5c830246482a.bindTooltip(
+                `<div>
+                     El Islah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_362498e7f8a6832682de5c830246482a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_362498e7f8a6832682de5c830246482a.setIcon(icon_6a2941985698faf97e67f3faa24671f3);
+            
+    
+            var marker_b1bb60d35fedaff7fa409e32f91ccf12 = L.marker(
+                [31.22891, 29.96555],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_d460e3cd63e76174a18a6d1f81ca711e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ef3eb4377ae6365bff047675520957c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c1cc88c0485b64c3e3296add52910ee = $(`<div id="html_9c1cc88c0485b64c3e3296add52910ee" style="width: 100.0%; height: 100.0%;"><b>El Zahiria</b></div>`)[0];
+                popup_ef3eb4377ae6365bff047675520957c4.setContent(html_9c1cc88c0485b64c3e3296add52910ee);
+            
+        
+
+        marker_b1bb60d35fedaff7fa409e32f91ccf12.bindPopup(popup_ef3eb4377ae6365bff047675520957c4)
+        ;
+
+        
+    
+    
+            marker_b1bb60d35fedaff7fa409e32f91ccf12.bindTooltip(
+                `<div>
+                     El Zahiria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b1bb60d35fedaff7fa409e32f91ccf12.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b1bb60d35fedaff7fa409e32f91ccf12.setIcon(icon_d460e3cd63e76174a18a6d1f81ca711e);
+            
+    
+            var marker_df2b219cd1ec691e8869f3251710bca0 = L.marker(
+                [31.23792, 29.97559],
+                {
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+        
+    
+            var icon_6eeb7f6853c37eb46aad0e6cb06ca0a2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_98bf7878b0677226f2541b561fd95e18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8b5f32296ff123b7c697b98df132f85d = $(`<div id="html_8b5f32296ff123b7c697b98df132f85d" style="width: 100.0%; height: 100.0%;"><b>Ghebrial</b></div>`)[0];
+                popup_98bf7878b0677226f2541b561fd95e18.setContent(html_8b5f32296ff123b7c697b98df132f85d);
+            
+        
+
+        marker_df2b219cd1ec691e8869f3251710bca0.bindPopup(popup_98bf7878b0677226f2541b561fd95e18)
+        ;
+
+        
+    
+    
+            marker_df2b219cd1ec691e8869f3251710bca0.bindTooltip(
+                `<div>
+                     Ghebrial
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_df2b219cd1ec691e8869f3251710bca0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_df2b219cd1ec691e8869f3251710bca0.setIcon(icon_6eeb7f6853c37eb46aad0e6cb06ca0a2);
+            
+    
+            var layer_control_c76c4c96bf21f9ea2573be98b5e37724_layers = {
+                base_layers : {
+                    "Street Map" : tile_layer_f4a227d0dbaad35617640224d5d871e7,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_c76c4c96bf21f9ea2573be98b5e37724 = L.control.layers(
+                layer_control_c76c4c96bf21f9ea2573be98b5e37724_layers.base_layers,
+                layer_control_c76c4c96bf21f9ea2573be98b5e37724_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_86ed12fc50d00090aabbd0eea4de86ce);
+
+        
+</script>
+</html>

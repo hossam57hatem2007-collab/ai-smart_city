@@ -1,0 +1,102 @@
+{
+    "Misr": {
+        "latitude": 31.193363,
+        "longitude": 29.9067595,
+        "matched_address": "محطة مصر, شارع محمود سلامه, الباب الجديد غرب و منشا, الشاطبى, الإسكندرية, 21512, مصر"
+    },
+    "Bab Sharq": {
+        "latitude": 31.200119,
+        "longitude": 29.916204,
+        "matched_address": "باب شرق و وابور المياه, الشاطبى, الإسكندرية, 21526, مصر"
+    },
+    "Sporting": {
+        "latitude": 31.1774835,
+        "longitude": 29.9053609,
+        "matched_address": "حديقة مجمع ساحات بشاير الخير, الإسكندرية, 21565, مصر"
+    },
+    "Sidi Gaber": {
+        "latitude": 31.2189912,
+        "longitude": 29.942465,
+        "matched_address": "محطة قطار سيدى جابر, شارع توت عنخ امون, الإسكندرية, 26215, مصر"
+    },
+    "Kafr Abdo": {
+        "latitude": 31.2252991,
+        "longitude": 29.9541965,
+        "matched_address": "كفر عبده, الإسكندرية, 21529, مصر"
+    },
+    "El Souq": {
+        "latitude": 31.2064528,
+        "longitude": 29.8825148,
+        "matched_address": "البنك الاهلى المصرى, شارع السيد محمد كريم, السيالة شرق, قسم الجمرك, الإسكندرية, 21562, مصر"
+    },
+    "Mohamed Naguib": {
+        "latitude": 31.2583514,
+        "longitude": 29.981055,
+        "matched_address": "ميدان محمد نجيب, الإسكندرية, 21411, مصر"
+    },
+    "Sidi Bishr": {
+        "latitude": 31.2525588,
+        "longitude": 29.9766823,
+        "matched_address": "Sidi Bishr Station, شارع عبد السلام عارف, الإسكندرية, 21571, مصر"
+    },
+    "Miami": {
+        "latitude": 31.2658282,
+        "longitude": 29.9943018,
+        "matched_address": "ميامي, الإسكندرية, 21614, مصر"
+    },
+    "El Mandara": {
+        "latitude": 31.2793108,
+        "longitude": 30.0123216,
+        "matched_address": "Banorama El Mandara Building, 3, شارع مسجد المندره, المندرة, الإسكندرية, 71618, مصر"
+    },
+    "Montaza": {
+        "latitude": 31.28295,
+        "longitude": 30.02143,
+        "matched_address": "Montazah Railway Station, Alexandria, Egypt"
+    },
+    "El Maamoura": {
+        "latitude": 31.2883211,
+        "longitude": 30.0309787,
+        "matched_address": "المعمورة الشاطئ, أبو قير, الإسكندرية, مصر"
+    },
+    "Toson": {
+        "latitude": 31.3117613,
+        "longitude": 30.0621517,
+        "matched_address": "مساكن طوسون للقوات المسلحه, أبو قير, الإسكندرية, 21625, مصر"
+    },
+    "Abu Qir": {
+        "latitude": 31.3203016,
+        "longitude": 30.0641979,
+        "matched_address": "أبو قير, الإسكندرية, 21913, مصر"
+    },
+    "El Hadra": {
+        "latitude": 31.204076,
+        "longitude": 29.9299316,
+        "matched_address": "الحضرة, شارع النعمان, الحضره قبلى, إبراهيمية, الإسكندرية, 21516, مصر"
+    },
+    "Victoria": {
+        "latitude": 31.2432637,
+        "longitude": 29.9841012,
+        "matched_address": "ميدان الساعة, الإسكندرية, 21571, مصر"
+    },
+    "El Asafra": {
+        "latitude": 31.2668676,
+        "longitude": 30.0126929,
+        "matched_address": "شارع النصر, المندرة, الإسكندرية, 21923, مصر"
+    },
+    "El Islah": {
+        "latitude": 31.251814,
+        "longitude": 29.9754048,
+        "matched_address": "شارع مسجد الاصلاح, الإسكندرية, 21571, مصر"
+    },
+    "El Zahiria": {
+        "latitude": 31.22891,
+        "longitude": 29.96555,
+        "matched_address": "El Zahiria Railway Station, Alexandria, Egypt"
+    },
+    "Ghebrial": {
+        "latitude": 31.23792,
+        "longitude": 29.97559,
+        "matched_address": "Ghebrial Railway Station, Alexandria, Egypt"
+    }
+}
